@@ -20,7 +20,7 @@ Die Dokumentationsstruktur und der gemeinsame Arbeitsprozess werden vorbereitet.
 
 - [`Code/`](Code/README.md): gemeinsamer Bereich für die spätere Implementierung, automatisierte Tests und die lokale Startanleitung
 - [`Dokumentation/`](Dokumentation/README.md): gemeinsame Projektdokumentation
-- [`Theory/`](Theory/README.md): projektrelevante Theorie und weiterführende Verweise
+- [`Theorie`](Theorie/README.md): projektrelevante Theorie und weiterführende Verweise
 
 ### Dokumentation
 
