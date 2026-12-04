@@ -27,6 +27,7 @@ Die Dokumentationsstruktur und der gemeinsame Arbeitsprozess werden vorbereitet.
 - [Übersicht der Projektdokumentation](Dokumentation/README.md)
 - [Arbeitsprozesse](Dokumentation/Arbeitsprozesse.md)
 - [Technologie- und Infrastrukturentscheid](Dokumentation/Technologie.md)
+- [Branching-Strategie und Semantic Versioning](Dokumentation/Branching-Strategie-und-Semantic-Versioning.md)
 - [Projektboard](https://gitlab.com/noahburren/M324_Biketouren/-/boards#/)
 
 ## Arbeitsmodell
@@ -41,8 +42,6 @@ Das Team arbeitet cross-funktional. Entwicklung, Tests, Review, Dokumentation un
 
 Individuelle Lernjournale liegen absichtlich ausserhalb dieses Repositories. Hier werden nur ihre externen Links gesammelt; im Repository selbst werden keine Lernjournal-Dateien angelegt.
 
-- [Lernjournal - Muhammad Zakria Shahid](https://github.com/muhammadzakriashahid/M324_Lernjournal)
-- [Lernjournal - Amir](https://github.com/Amir0719/324_Lernjournal_Amir)
 - [Lernjournal - Luca](https://github.com/Brandleee/M324_Lernjournal)
 - [Lernjournal - Noah](https://github.com/noahburren/M324_Lernjournal)
 - [Lernjournal - Yannik](https://gitlab.com/yannik.rer/lernjournal)

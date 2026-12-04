@@ -9,6 +9,7 @@ Dieser Ordner enthält die gemeinsame Dokumentation des Biketouren-Projekts. Er 
 - [KI-Nachweis](KI-Nachweis.md)
 - [Arbeitsprozesse](Arbeitsprozesse.md): vorgeschlagener Ablauf von Backlog bis Done sowie gemeinsame Qualitätsgrundsätze
 - [Technologie- und Infrastrukturentscheid](Technologie.md): neutrale Vorlage für den späteren Teamentscheid
+- [Branching-Strategie und Semantic Versioning](Branching-Strategie-und-Semantic-Versioning.md): Branching-Modell, Versionierungsregeln und Zusammenhang der beiden Themen
 
 ## Vorgesehene Dokumentation
 
