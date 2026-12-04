@@ -1,7 +1,7 @@
 
 # T3 – Continuous Integration
 
-[Theorieübersicht](README.md) · [KI-Nachweis zu T3](../Dokumentation/KI-Nachweis.md)
+[Theorieübersicht](README.md) · [KI-Nachweis zu T3](../Dokumentation/KI-Nachweis.md#t3--continuous-integration)
 
 Die Teambeiträge kommen unter die jeweilige Überschrift. Quellen und den Bezug zu P3 oder P3b direkt beim jeweiligen Thema ergänzen.
 
