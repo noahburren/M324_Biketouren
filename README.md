@@ -12,7 +12,7 @@ Dieses Repository enthält die gemeinsame Arbeit des Teams zum ersten M324-Auftr
 
 ## Projektstatus
 
-Die Dokumentationsstruktur und der gemeinsame Arbeitsprozess werden vorbereitet. Inhaltliche Anforderungen, Akzeptanzkriterien sowie Technologie- und Infrastrukturentscheide sind noch nicht bestätigt.
+Die Dokumentationsstruktur ist angelegt, und die Branching-Strategie sowie Semantic Versioning sind dokumentiert. Der gemeinsame Arbeitsprozess wird vorbereitet. Inhaltliche Anforderungen, Akzeptanzkriterien sowie Technologie- und Infrastrukturentscheide sind noch nicht bestätigt.
 
 **TODO: Vom Team ergänzen:** Status aktualisieren, sobald Umfang und erste Issues gemeinsam bestätigt sind.
 
