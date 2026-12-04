@@ -149,7 +149,6 @@ Die Verknüpfung erfolgt beispielsweise über die Issue-ID:
 - Commit: `feat: implement login #12`
 - Merge Request: `Closes #12`
 
-GitLab unterstützt diese Verknüpfungen automatisch. Mit `Closes #12` kann das Issue nach dem Merge in den Standardbranch geschlossen werden.
 
 ```mermaid
 flowchart LR
