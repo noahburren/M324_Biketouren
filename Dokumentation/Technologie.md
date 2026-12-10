@@ -1,78 +1,49 @@
-# Technologie- und Infrastrukturentscheid
+# P1 · Technologie und Infrastruktur
 
-> Zurück zur [Dokumentationsübersicht](README.md)
+[Dokumentationsübersicht](README.md) · [Entscheid im Team (#2)](https://github.com/noahburren/M324_Biketouren/issues/2)
 
-## Status dieses Dokuments
+Der [P1-Vorschlag (#18)](https://github.com/noahburren/M324_Biketouren/pull/18) sieht Java 21 mit Spring Boot, Maven, JUnit und Spring Boot Test vor. Beide Services sollen dieselbe Sprache verwenden. Die Wahl steht zur Teamfreigabe aus.
 
-Dieses Dokument ist eine neutrale, ausfüllbare Entscheidungsvorlage. Es enthält **keinen getroffenen Technologie- oder Infrastrukturentscheid**. Alle konkreten Angaben werden erst nach gemeinsamer Bewertung durch das Team eingetragen.
+## Aufbau
 
-## Anforderungen des Biketouren-Projekts
+```mermaid
+flowchart LR
+    A[API-Client] --> B[Bike-Service]
+    A --> T[Tour-Service]
+    B --> D1[(Bike-DB)]
+    T --> D2[(Tour-DB)]
+    T -->|GET /bikes| B
+```
 
-| Bereich | Anforderung | Priorität | Nachweis oder Quelle |
-|---|---|---|---|
-| Funktionale Anforderungen | TODO: Vom Team ergänzen | TODO: Vom Team ergänzen | TODO: Vom Team ergänzen |
-| Qualitätsanforderungen | TODO: Vom Team ergänzen | TODO: Vom Team ergänzen | TODO: Vom Team ergänzen |
-| Daten und Schnittstellen | TODO: Vom Team ergänzen | TODO: Vom Team ergänzen | TODO: Vom Team ergänzen |
-| Datenschutz und Sicherheit | TODO: Vom Team ergänzen | TODO: Vom Team ergänzen | TODO: Vom Team ergänzen |
-| Betrieb und Verfügbarkeit | TODO: Vom Team ergänzen | TODO: Vom Team ergänzen | TODO: Vom Team ergänzen |
+- Je Service ein Projekt, eine PostgreSQL-Datenbank und ein eigener DB-Benutzer. Lokal ist Docker Compose vorgesehen.
+- Die Bike-Datenbank soll die Rahmennummer mit `UNIQUE` absichern.
+- GitHub dient bereits als Git-Plattform. GitHub Actions soll jeden Service getrennt bauen und testen. GitLab CI wäre eine Alternative mit Plattformwechsel.
+- Für das Hosting ist ein Betrieb mit Containern und PostgreSQL vorgesehen. Anbieter, Kosten und Zugriff für die Lehrperson sind offen. [Deployment (#16)](https://github.com/noahburren/M324_Biketouren/issues/16)
 
-## Bekannte Rahmenbedingungen
+## Variantenvergleich
 
-- Thema des Projekts: Biketouren.
-- Das Team besteht aus Noah, Zakria, Luca, Yannik und Amir.
-- Das Team arbeitet cross-funktional; Tätigkeiten und Wissen sollen verteilt und rotiert werden.
-- Individuelle Lernjournale liegen ausserhalb dieses Repositories.
-- Konkrete technische, organisatorische und betriebliche Vorgaben: **TODO: Vom Team ergänzen**.
-- Budget, Fristen und vorhandene Plattformvorgaben: **TODO: Vom Team ergänzen**.
+| Kriterium | Java 21 / Spring Boot | C# / ASP.NET Core |
+|---|---|---|
+| Teamwissen und Aufwand | Erfahrung mit Java, Spring und Maven prüfen | Erfahrung mit C#, ASP.NET Core und .NET-CLI prüfen |
+| Build und Tests | Maven, JUnit und Spring Boot Test je Service | `dotnet build` und `dotnet test` je Service |
+| CI/CD | GitHub Actions mit Maven | GitHub Actions mit .NET-CLI |
+| Betrieb und Sicherheit | Container, PostgreSQL, separate DB-Zugänge, Secrets ausserhalb von Git | Gleicher Betriebsaufbau und gleiche Anforderungen an Zugänge und Secrets |
+| Risiko | Aufwand für den ersten DB-Integrationstest und Container-Start prüfen | Gleiche Probe mit dem .NET-Stack, damit das Team den Aufwand vergleichen kann |
 
-## Zu vergleichende Technologievarianten
+PostgreSQL passt zum Vorschlag, weil die Pflichtfelder und die eindeutige Rahmennummer in der Datenbank abgesichert werden können. MongoDB war als Alternative vorgesehen. [PostgreSQL Constraints](https://www.postgresql.org/docs/17/ddl-constraints.html)
 
-Zuerst werden mindestens zwei realistische Varianten eingetragen. Die Bewertung soll sich auf bestätigte Anforderungen oder Ergebnisse aus Spikes stützen.
+## Entscheid vorbereiten
 
-| Kriterium | Gewichtung | Variante A: TODO: Vom Team ergänzen | Variante B: TODO: Vom Team ergänzen | Weitere Variante: TODO: Vom Team ergänzen |
-|---|---|---|---|---|
-| Teamwissen | TODO | TODO | TODO | TODO |
-| Lernaufwand | TODO | TODO | TODO | TODO |
-| Testbarkeit | TODO | TODO | TODO | TODO |
-| CI/CD-Eignung | TODO | TODO | TODO | TODO |
-| Betrieb | TODO | TODO | TODO | TODO |
-| Sicherheit | TODO | TODO | TODO | TODO |
-| Kosten | TODO | TODO | TODO | TODO |
-| Risiken | TODO | TODO | TODO | TODO |
-| Gesamtbewertung | TODO | TODO | TODO | TODO |
+| Gegenstand | Prüfschritt | Festhalten |
+|---|---|---|
+| Stack | Mit beiden Kandidaten dieselbe kleine Probe ausführen: API starten, einen Datensatz speichern und einen DB-Integrationstest laufen lassen. | Benötigte Zeit, Hürden beim Setup und Resultat von Build und Test |
+| Infrastruktur | Zwei Services getrennt starten. Pro Service DB und Benutzer prüfen und die Bike-API-URL im Tour-Service ändern können. | Konfiguration, DB-Trennung und Ergebnis des Starts. [Setup (#11)](https://github.com/noahburren/M324_Biketouren/issues/11) |
+| Hosting | Kosten, zwei getrennte Deployments, DB-Trennung, Zugriff der Lehrperson und Verwaltung der Secrets prüfen. | Anbieter, Kosten und offene Risiken. [Deployment (#16)](https://github.com/noahburren/M324_Biketouren/issues/16) |
+| Entscheid | Resultate im Team vergleichen. | Gewählte Variante, verworfene Alternative und Begründung in [#2](https://github.com/noahburren/M324_Biketouren/issues/2) |
 
-## Infrastrukturvarianten
+## Quellen
 
-Auch Infrastruktur wird erst nach Klärung der Anforderungen verglichen.
-
-| Variante | Beschreibung | Vorteile | Nachteile und Risiken | Kosten und Betriebsaufwand |
-|---|---|---|---|---|
-| Variante 1: TODO: Vom Team ergänzen | TODO | TODO | TODO | TODO |
-| Variante 2: TODO: Vom Team ergänzen | TODO | TODO | TODO | TODO |
-| Weitere Variante: TODO: Vom Team ergänzen | TODO | TODO | TODO | TODO |
-
-## Offene Fragen und mögliche Spikes
-
-| Offene Frage oder Annahme | Möglicher Spike oder Abklärung | Ergebnis | Zuständig / Termin |
-|---|---|---|---|
-| TODO: Vom Team ergänzen | TODO: Vom Team ergänzen | Noch offen | TODO: Vom Team ergänzen |
-| TODO: Vom Team ergänzen | TODO: Vom Team ergänzen | Noch offen | TODO: Vom Team ergänzen |
-
-Mögliche Spikes sollen klein, zeitlich begrenzt und auf eine konkrete Unsicherheit ausgerichtet sein. Ergebnisse werden so dokumentiert, dass das ganze Team sie nachvollziehen kann.
-
-## Spätere Teamentscheidung
-
-- **Entscheid:** TODO: Vom Team ergänzen
-- **Datum und Beteiligte:** TODO: Vom Team ergänzen
-- **Gültigkeitsbereich:** TODO: Vom Team ergänzen
-- **Bedingungen oder Zeitpunkt für eine Neubewertung:** TODO: Vom Team ergänzen
-
-## Begründung
-
-**TODO: Vom Team ergänzen:** Entscheidung anhand der bestätigten Anforderungen, Kriterien, Bewertungen und Spike-Ergebnisse begründen.
-
-## Verworfene Alternativen und Trade-offs
-
-| Alternative | Grund für die Verwerfung | Akzeptierte Trade-offs | Quellen oder Nachweise |
-|---|---|---|---|
-| TODO: Vom Team ergänzen | TODO: Vom Team ergänzen | TODO: Vom Team ergänzen | TODO: Vom Team ergänzen |
+- [Spring REST](https://spring.io/guides/gs/rest-service)
+- [Docker Compose](https://docs.docker.com/compose/intro/compose-application-model/)
+- [GitHub Actions mit Maven](https://docs.github.com/en/actions/tutorials/build-and-test-code/java-with-maven)
+- [GitHub Actions mit .NET](https://docs.github.com/en/actions/tutorials/build-and-test-code/net)

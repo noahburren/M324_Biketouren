@@ -1,89 +1,36 @@
-# Meetings & Arbeitsprozesse
+# Arbeitsprozesse
 
-> Zurück zur [Übersicht](../README.md)
+[Dokumentationsübersicht](README.md) · [GitHub-Issues](https://github.com/noahburren/M324_Biketouren/issues)
 
-## Status dieses Dokuments
+## Kanban
 
-Die folgenden Regeln sind ein **Teamvorschlag**. Sie gelten erst als gemeinsam vereinbart, wenn das Team sie bestätigt hat.
+Vorgeschlagene Status für das Team. Der Abgleich mit dem verwendeten Board gehört zu [#4](https://github.com/noahburren/M324_Biketouren/issues/4).
 
-**TODO: Vom Team ergänzen:** Vorschlag gemeinsam prüfen, Anpassungen festhalten und Bestätigung mit Datum dokumentieren.
-
-## Team und Zusammenarbeit
-
-Zum Team gehören Noah, Zakria, Luca, Yannik und Amir. Alle arbeiten cross-funktional. Entwicklung, Tests, Review, Dokumentation und Infrastruktur werden je nach Aufgabe verteilt beziehungsweise rotiert. Es werden keine dauerhaften Spezialrollen vergeben.
-
-## Arbeitsweise mit dem Projektboard
-
-[Link zum Board](https://gitlab.com/noahburren/M324_Biketouren/-/boards#/)
-
-| Phase | Vorgeschlagene Bedeutung |
+| Status | Wann wechseln? |
 |---|---|
-| Backlog | Ein Issue ist erfasst, aber noch nicht vollständig geklärt oder eingeplant. |
-| Ready | Ziel, Umfang und Akzeptanzkriterien sind gemeinsam geklärt; das Issue erfüllt die Definition of Ready. |
-| In progress | Eine oder mehrere Personen bearbeiten das Issue aktiv. |
-| In review | Umsetzung, Dokumentation und Tests werden geprüft; offene Review-Punkte werden bearbeitet. |
-| Done | Das Issue erfüllt die bestätigte Definition of Done. |
+| Backlog | Idee oder Aufgabe als Issue erfasst |
+| Ready | Definition of Ready erfüllt |
+| In progress | Jemand übernimmt das Issue und beginnt mit der Arbeit |
+| In review | Pull Request verlinkt das Issue und nennt die durchgeführten Prüfungen |
+| Done | Definition of Done erfüllt |
 
-## Weg eines Issues bis Done
-
-1. Ein Thema wird als Issue im **Backlog** erfasst.
-2. Das Team klärt Ziel, Umfang, Abhängigkeiten und überprüfbare Akzeptanzkriterien gemeinsam.
-3. Erfüllt das Issue die Definition of Ready, wird es nach **Ready** verschoben.
-4. Bei Beginn der Bearbeitung wechselt es nach **In progress**.
-5. Die Umsetzung umfasst je nach Issue auch Tests, Dokumentation und notwendige Infrastrukturarbeiten.
-6. Ein Pull Request wird nach **In review** überführt. Mindestens eine andere Person prüft Änderung, Akzeptanzkriterien und Testergebnisse.
-7. Nach behobenen Review-Punkten und erfolgreicher Prüfung wird das Issue nach **Done** verschoben.
+Entwicklung, Tests, Review, Dokumentation und Infrastruktur rotieren zwischen den Teammitgliedern. Für Branch-Namen, Pull Requests und die Merge-Methode gilt [D2](Branching-Strategie-und-Semantic-Versioning.md). Commits enthalten je eine zusammengehörige Änderung, eine kurze Beschreibung und bei Bedarf die Issue-Nummer.
 
 ## Definition of Ready
 
-Vorgeschlagen ist, dass ein Issue erst als Ready gilt, wenn:
-
-- [ ] Ziel und erwarteter Nutzen verständlich beschrieben sind;
-- [ ] der Umfang ausreichend abgegrenzt ist;
-- [ ] überprüfbare Akzeptanzkriterien vorhanden sind;
-- [ ] bekannte Abhängigkeiten, offene Fragen und Risiken sichtbar sind;
-- [ ] das Issue klein genug für eine überschaubare Bearbeitung ist oder sinnvoll aufgeteilt wurde.
-
-## Branch- und Pull-Request-Grundsätze
-
-- Änderungen erfolgen auf einem eigenen, kurzlebigen Branch.
-- Der Branch-Name verweist wenn möglich auf das Issue und beschreibt die Änderung, zum Beispiel `feature/12-login-endpoint`.
-- Ein Pull Request beschreibt Zweck, Bezug zum Issue, wichtige Änderungen und durchgeführte Prüfungen.
-- Vor dem Zusammenführen prüft mindestens eine andere Person den Pull Request.
-- Review-Kommentare und offene Fragen werden nachvollziehbar geklärt.
-- Direkte Änderungen am gemeinsam geschützten Hauptbranch werden vermieden, sofern das Team nichts anderes beschliesst.
-
-## Commit-Nachrichten
-
-Commit-Nachrichten sollen kurz, verständlich und nachvollziehbar beschreiben, was geändert wurde. Wenn sinnvoll, enthalten sie die Issue-Nummer. Ein Commit soll eine zusammengehörige Änderung enthalten.
+- [ ] Ziel, Nutzen und Umfang sind klar.
+- [ ] Akzeptanzkriterien sind überprüfbar.
+- [ ] Abhängigkeiten, offene Fragen und Risiken stehen im Issue.
+- [ ] Die Aufgabe ist klein genug oder aufgeteilt.
 
 ## Definition of Done
 
-Vorgeschlagen ist, dass ein Issue erst als Done gilt, wenn:
+- [ ] Akzeptanzkriterien erfüllt und Nachweis im Pull Request festgehalten.
+- [ ] Relevante Tests sind erfolgreich. Im PR stehen Prüfschritt, erwartetes und beobachtetes Ergebnis sowie der Actions-Link, sobald CI läuft. [Prüfungen](../Code/README.md)
+- [ ] Dokumentation aktualisiert und Diff auf Zugangsdaten und sensible Informationen geprüft.
+- [ ] Eine andere Person hat den Pull Request geprüft. Review-Punkte sind geklärt.
+- [ ] Änderung in `main` übernommen.
 
-- [ ] alle bestätigten Akzeptanzkriterien erfüllt sind;
-- [ ] passende automatisierte oder manuelle Tests durchgeführt und nachvollziehbar dokumentiert sind;
-- [ ] relevante Tests erfolgreich sind;
-- [ ] notwendige Dokumentation aktualisiert ist;
-- [ ] keine Zugangsdaten oder sensiblen Informationen eingecheckt wurden;
-- [ ] der Pull Request von mindestens einer anderen Person geprüft wurde;
-- [ ] offene Review-Punkte geklärt sind;
-- [ ] die Änderung in den vorgesehenen Hauptbranch übernommen wurde.
+## Meetings
 
-## Rotation der Tätigkeiten
-
-Das Team verteilt Entwicklung, Tests, Review, Dokumentation und Infrastruktur über die Issues hinweg neu. Reviews werden nicht dauerhaft von derselben Person durchgeführt. Bei der Planung achtet das Team darauf, Wissen weiterzugeben und Tätigkeiten so zu rotieren, dass alle Mitglieder verschiedene Bereiche kennenlernen.
-
-## Meeting-Protokolle
-
-Bestätigte Meetings können nach diesem Muster dokumentiert oder in einem separaten Dokument verlinkt werden:
-
-### JJJJ-MM-TT – Titel
-
-- **Teilnehmende:** TODO: Vom Team ergänzen
-- **Entscheide:** TODO: Vom Team ergänzen
-- **Offene Punkte:** TODO: Vom Team ergänzen
-
-| Aufgabe | Zuständig | Termin |
-|---|---|---|
-| TODO: Vom Team ergänzen | TODO: Vom Team ergänzen | TODO: Vom Team ergänzen |
+Für Beschlüsse genügen Datum, Teilnehmende, Entscheid und Begründung. Offene Aufgaben erhalten ein verlinktes Issue mit Zuständigkeit und Termin.
