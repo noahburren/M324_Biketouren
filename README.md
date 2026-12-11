@@ -30,8 +30,6 @@ Web-APIs für Bikes und Biketouren im Modul M324. Den Umfang und die Akzeptanzkr
 
 ## Externe individuelle Lernjournale
 
-- [Lernjournal - Muhammad Zakria Shahid](https://github.com/muhammadzakriashahid/M324_Lernjournal)
-- [Lernjournal - Amir](https://github.com/Amir0719/324_Lernjournal_Amir)
 - [Lernjournal - Luca](https://github.com/Brandleee/M324_Lernjournal)
 - [Lernjournal - Noah](https://github.com/noahburren/M324_Lernjournal)
 - [Lernjournal - Yannik](https://gitlab.com/yannik.rer/lernjournal)

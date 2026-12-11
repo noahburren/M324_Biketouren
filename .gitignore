@@ -22,3 +22,6 @@ coverage/
 # Abhängigkeiten
 node_modules/
 
+# Agents
+AGENTS.md
+

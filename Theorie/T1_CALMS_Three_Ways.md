@@ -4,57 +4,23 @@
 
 ## 1. CALMS
 
-- C (Culture)
-    - Kommunikation, Respekt
-    - gemeinsames Ziel / Verantwortung
-    - Fehlerkultur, keine Schuldzuweisungen
-    - TechNova: Workshops, Teambuilding
+**Culture.** Entwicklung und Betrieb verfolgen gemeinsame Ziele und übernehmen gemeinsam Verantwortung. Eine respektvolle Kommunikation hilft dem Team, Fehler offen zu besprechen und ihre Ursachen zu finden. TechNova förderte diese Zusammenarbeit mit Workshops und Teambuilding.
 
-- A (Automation)
-    - weniger manuelle Schritte
-    - schnellere Abläufe
-    - Vertrauen durch automatisierte Tests
-    - CI/CD bei TechNova
+**Automation.** Automatisierung verkürzt Abläufe, indem sie wiederkehrende manuelle Schritte übernimmt. Automatisierte Tests führen dieselben Prüfungen bei jeder Änderung aus und schaffen so Vertrauen in das Ergebnis. Bei TechNova kam dafür eine CI/CD-Pipeline zum Einsatz.
 
-- L (Lean)
-    - remove waste
-    - Wartezeiten reduzieren
-    - kontinuierliche Verbesserung
-    - Kundennutzen im Vordergrund
-    - TechNova: Kanban-Boards, weniger Wartezeiten
+**Lean.** Das Team prüft, welche Arbeitsschritte zum Kundennutzen beitragen, und baut unnötige Wartezeiten schrittweise ab. TechNova nutzte Kanban-Boards, um wartende Aufgaben sichtbar zu machen und den Arbeitsfluss zu verbessern.
 
-- M (Measurement)
-    - Entscheidungen anhand von Metriken
-    - Wie gut funktionieren unsere Prozesse?
-    - Prozess-, Betriebs- und Business-Metriken
-    - TechNova: Lead Time, Deployment Frequency, MTTR
+**Measurement.** Prozess-, Betriebs- und Geschäftskennzahlen geben dem Team eine Grundlage, um die Wirkung seiner Änderungen zu beurteilen. Bei TechNova zeigen Lead Time, Deployment Frequency und MTTR, wie lange Änderungen bis zur Auslieferung brauchen, wie häufig Deployments stattfinden und wie schnell sich der Betrieb nach einer Störung erholt.
 
-- S (Sharing)
-    - Know-how im Team verteilen
-    - Dokumentation / Wiki
-    - aus Erfahrungen anderer lernen
-    - eng verbunden mit Culture
-    - TechNova: Wiki, interne Lernformate, Erfahrungsberichte
+**Sharing.** Geteiltes Wissen hilft dem Team, aus den Erfahrungen einzelner Mitglieder zu lernen. Die offene Zusammenarbeit aus Culture unterstützt diesen Austausch. TechNova teilte Erfahrungen in einem Wiki, in internen Lernformaten und in Erfahrungsberichten.
 
 ## 2. The Three Ways
 
-- First Way: Systems Thinking
-    - gesamtes System betrachten
-    - Flow von Dev zu Ops
-    - Bottlenecks erkennen
-    - nicht nur einzelne Bereiche optimieren
-    - TechNova: weniger Silos, CI/CD
+**First Way – Systems Thinking.** Das Team betrachtet den gesamten Arbeitsfluss von der Entwicklung bis zum Betrieb und sucht nach Engpässen. Eine schnellere Einzeltätigkeit verkürzt die Auslieferung erst, wenn die Arbeit auch danach weiterfliesst. TechNova baute Silos ab und nutzte CI/CD, um diesen Ablauf zu verbessern.
 
-- Second Way: Feedback Loops
-    - möglichst schnelles Feedback
-    - Fehler früh erkennen und beheben
-    - TechNova: wöchentliche Releases, schnelleres Kundenfeedback
+**Second Way – Feedback Loops.** Schnelle Rückmeldungen helfen dem Team, Fehler früh zu erkennen und zu beheben. TechNova erhielt durch wöchentliche Releases schneller Rückmeldungen von Kunden und konnte diese in die weitere Entwicklung aufnehmen.
 
-- Third Way: Continual Learning and Experimentation
-    - aus Fehlern lernen
-    - neue Dinge ausprobieren
-    - Wissen weitergeben
-    - TechNova: Workshops, Lernformate, Erfahrungsberichte
+**Third Way – Continual Learning and Experimentation.** Das Team probiert Verbesserungen aus, lernt aus Fehlern und gibt seine Erfahrungen weiter. Bei TechNova unterstützten Workshops, interne Lernformate und Erfahrungsberichte diesen Austausch.
 
 ## 3. Vergleich
 
@@ -67,134 +33,76 @@
 
 ### Unterschiede
 
-- CALMS: verschiedene Bereiche einer DevOps-Kultur
-- Three Ways: mehr Fokus auf Flow, Feedback und Lernen
+CALMS beschreibt fünf Bereiche, in denen ein Team seine DevOps-Arbeit weiterentwickeln kann. Die Three Ways zeigen, wie das Team den Arbeitsfluss verbessert, Rückmeldungen nutzt und kontinuierlich lernt.
 
 ### Gemeinsamkeiten
 
-- Zusammenarbeit zwischen Dev und Ops
-- continuous improvement
-- schnellere Auslieferung
-- bessere Qualität
+Beide Modelle fördern die Zusammenarbeit zwischen Entwicklung und Betrieb sowie die schrittweise Verbesserung der Abläufe. Das Team kann dadurch schneller ausliefern und die Qualität seiner Änderungen verbessern.
 
 ## Missverständnisse rund um DevOps
 
-- DevOps ist nicht nur Automation
-  - Kultur, Zusammenarbeit und Kommunikation genauso wichtig
-- betrifft die ganze Organisation
-  - auch Testing, Security und Management
-- Tools alleine reichen nicht (Docker, Jenkins usw.)
-- keine sofortige Lösung für alle Probleme
-  - schrittweise Verbesserung
-- nicht jeder Entwickler muss alles können
-  - gemeinsame Verantwortung im Team
-- auch für kleine Unternehmen geeignet
-- Agile und DevOps ergänzen sich
-- kein kurzfristiger Hype
-- bestehende Prozesse verbessern statt komplett ersetzen
-- nicht nur Kosten sparen
-  - Qualität, Geschwindigkeit und Kundenzufriedenheit
+DevOps verbindet Automatisierung mit Zusammenarbeit und Kommunikation. Werkzeuge wie Docker oder Jenkins unterstützen technische Abläufe. Gemeinsame Ziele und Verantwortung betreffen die ganze Organisation, einschliesslich Testing, Security und Management. Die Teammitglieder bringen dabei unterschiedliche Fähigkeiten ein und teilen die Verantwortung für das Ergebnis.
+
+DevOps setzt auf langfristige, schrittweise Verbesserungen bestehender Prozesse. Davon können auch kleine Unternehmen profitieren. Agile Methoden und DevOps ergänzen sich, indem sie kurze Entwicklungszyklen mit der Auslieferung und dem Betrieb verbinden. Neben den Kosten zählen auch die Qualität, die Geschwindigkeit und die Kundenzufriedenheit.
 
 ## Knowledge Check
 
 ### 1. Warum ist die kulturelle Veränderung wichtig?
 
-- bessere Kommunikation zwischen Dev und Ops
-- gemeinsame Ziele und Verantwortung
-- offene Fehlerkultur
-- Automation alleine löst keine organisatorischen Probleme
+Gemeinsame Ziele helfen Entwicklung und Betrieb, ihre Arbeit aufeinander abzustimmen und Verantwortung zu teilen. Wenn beide Seiten offen über Fehler sprechen, können sie organisatorische Ursachen erkennen und gemeinsam beheben. Automatisierung unterstützt die daraus entstehenden Verbesserungen.
 
 ### 2. Welche Rolle haben Führungskräfte?
 
-- Zeit und Ressourcen bereitstellen
-- Zusammenarbeit fördern
-- Vertrauen schaffen
-- Weiterbildung ermöglichen
-- Fehler als Lernmöglichkeit betrachten
+Führungskräfte stellen Zeit und Ressourcen für Zusammenarbeit und Weiterbildung bereit. Sie schaffen Vertrauen, indem sie Fehler als Gelegenheit behandeln, gemeinsam aus dem Ablauf zu lernen.
 
 ### 3. Warum schrittweise einführen?
 
-- weniger Risiken
-- Mitarbeitende können sich anpassen
-- bestehende Prozesse weiterverwenden
-- z.B. Tests, Deployments und Reviews schrittweise verbessern
+Eine schrittweise Einführung begrenzt das Risiko und gibt Mitarbeitenden Zeit, sich an Änderungen zu gewöhnen. Das Team kann seine bestehenden Prozesse weiterverwenden und zunächst einzelne Tests, Deployments oder Reviews verbessern.
 
 ### 4. Vorteile für kleinere Unternehmen
 
-- weniger manueller Aufwand
-- effizientere Nutzung vorhandener Ressourcen
-- schnellere Releases
-- schneller auf Kundenwünsche reagieren
+Kleinere Unternehmen können durch weniger manuelle Routinearbeit ihre vorhandenen Ressourcen gezielter einsetzen. Kürzere Release-Zyklen helfen ihnen, schneller auf Kundenwünsche zu reagieren.
 
 ### 5. Zusammenhang zwischen Agile und DevOps
 
-- Agile: iterative Entwicklung, flexible Planung
-- DevOps: Auslieferung, Betrieb und Feedback
-- gemeinsam: continuous improvement
+Agile Methoden strukturieren die Entwicklung in kurzen Iterationen und erlauben flexible Planung. DevOps verbindet diese Iterationen mit der Auslieferung und dem Betrieb. Rückmeldungen aus dem Betrieb können so in die nächste Iteration einfliessen.
 
 ### 6. Langfristige Vorteile
 
-- bessere Softwarequalität
-- höhere Kundenzufriedenheit
-- kürzere Release-Zyklen
-- bessere Wettbewerbsfähigkeit
-- stabilerer Betrieb
+Kürzere Release-Zyklen helfen dem Team, Fehler schneller zu beheben und Kundenwünsche früher umzusetzen. Bessere Softwarequalität und ein stabilerer Betrieb können langfristig die Kundenzufriedenheit und die Wettbewerbsfähigkeit erhöhen.
 
 ### 7. DevOps in hierarchischen Unternehmen
 
-- Silos schrittweise abbauen
-- cross-funktionale Teams
-- kürzere Entscheidungswege
-- mehr Eigenverantwortung
-- gemeinsame Ziele statt einzelner Abteilungsziele
+Hierarchische Unternehmen können Silos schrittweise abbauen, indem sie cross-funktionale Teams mit gemeinsamen Zielen bilden. Wenn diese Teams mehr Entscheidungen selbst treffen können, verkürzen sich die Entscheidungswege und die Teams übernehmen mehr Verantwortung für ihre Ergebnisse.
 
 ## 4. Bewertung der Transformation
 
 ### CI/CD-Pipeline
 
-- vorher viele manuelle Schritte
-- weniger Aufwand und Fehler durch Automation
-- Releases nach der Transformation: halbjährlich → wöchentlich
-- CALMS: A, L
-- Three Ways: First + Second Way
+Vor der Transformation erforderte ein Release bei TechNova viele manuelle Schritte. Die CI/CD-Pipeline verringerte diesen Aufwand und reduzierte Fehlerquellen. Die Release-Frequenz stieg laut Fallstudie von halbjährlich auf wöchentlich. Bei CALMS zeigt das Automation und Lean. Bei den Three Ways verbessert die Pipeline den Fluss bis zum Release, während die häufigeren Releases schnelleres Kundenfeedback ermöglichen.
 
 ### Abbau von Silos
 
-- vorher getrennte Teams
-- schlechte Kommunikation / Schuldzuweisungen
-- Workshops und Teambuilding
-- mehr gemeinsame Verantwortung
-- meiner Meinung nach wichtig, damit CI/CD überhaupt sinnvoll funktioniert
-- CALMS: C, S
-- Three Ways: First Way
+Die getrennten Teams bei TechNova tauschten sich wenig aus und gaben sich bei Problemen gegenseitig die Schuld. Workshops und Teambuilding halfen ihnen, mehr Verantwortung für den gemeinsamen Ablauf zu übernehmen. Das zeigt Culture und Sharing sowie den First Way. Für die Bewertung der Transformation ist dieser Schritt besonders wichtig, weil die Teams den Ablauf der CI/CD-Pipeline gemeinsam verbessern müssen.
 
-## 5. Transfer auf vorherige Projekte
+## 5. Transfer auf das Biketouren-Projekt
 
 ### Aktueller Stand
 
-- GitHub-Repo
-- Issues / Kanban
-- Arbeitsprozess dokumentiert
+Das Team nutzt ein GitHub-Repository und erfasst Aufgaben als Issues. Der geplante Ablauf für das Kanban-Board steht in den [Arbeitsprozessen](../Dokumentation/Arbeitsprozesse.md).
 
 ### Was verbessern?
 
-- main schützen, kein direct push
-- eigene Branches für Issues
-- Pull Requests
-- gegenseitige Reviews → Wissen verteilen(Dokumentation)
-- CALMS: Culture und Sharing
-- Second Way: Feedback vor Merge
+`main` soll vor direkten Pushes geschützt werden. Änderungen zu einem Issue erfolgen auf einem eigenen Branch und gelangen über einen Pull Request nach `main`. Im gegenseitigen Review bespricht das Team die Änderung und hält relevante Erkenntnisse in der Dokumentation fest. Das fördert Culture und Sharing. Die Rückmeldung vor dem Merge setzt den Second Way um.
 
 ### Messung
 
-- Review-Dauer
-- Anzahl geprüfter PRs
-- Fehler vor Merge erkannt?
+Das Team kann erfassen, wie lange Reviews dauern, wie viele Pull Requests geprüft werden und welche Fehler dabei vor dem Merge auffallen. So sieht es, wie schnell Rückmeldungen eintreffen und welche Fehler ein Review frühzeitig aufdeckt.
 
 ## 6. KI-Nachweis
 
-- Tool: ChatGPT
-- Zweck: Strukturierung der Untertitel
+- ChatGPT half bei der Strukturierung der Untertitel.
+- Die spätere sprachliche Überarbeitung ist im [KI-Nachweis](../Dokumentation/KI-Nachweis.md
 
 ## Quellen
 
