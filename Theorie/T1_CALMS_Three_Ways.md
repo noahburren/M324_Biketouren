@@ -102,7 +102,7 @@ Das Team kann erfassen, wie lange Reviews dauern, wie viele Pull Requests geprü
 ## 6. KI-Nachweis
 
 - ChatGPT half bei der Strukturierung der Untertitel.
-- Die spätere sprachliche Überarbeitung ist im [KI-Nachweis](../Dokumentation/KI-Nachweis.md
+- Weitere Angaben zur KI-Nutzung stehen im [KI-Nachweis](../Dokumentation/KI-Nachweis.md).
 
 ## Quellen
 

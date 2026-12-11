@@ -4,7 +4,7 @@
 
 ## Kanban
 
-Vorgeschlagene Status für das Team. Der Abgleich mit dem verwendeten Board gehört zu [#4](https://github.com/noahburren/M324_Biketouren/issues/4).
+Das Team nutzt das [GitHub Project](https://github.com/users/noahburren/projects/4/views/1) als Kanban-Board. Die Tabelle beschreibt die vorgesehenen Status und Wechsel. Der Abgleich mit den Board-Spalten gehört zu [Arbeitsprozess (#4)](https://github.com/noahburren/M324_Biketouren/issues/4).
 
 | Status | Wann wechseln? |
 |---|---|

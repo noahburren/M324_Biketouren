@@ -1,45 +1,48 @@
 # P1 · Technologie und Infrastruktur
 
-[Dokumentationsübersicht](README.md) · [Entscheid im Team (#2)](https://github.com/noahburren/M324_Biketouren/issues/2)
+[Dokumentationsübersicht](README.md) · [Technologieentscheid (#2)](https://github.com/noahburren/M324_Biketouren/issues/2)
 
-Der [P1-Vorschlag (#18)](https://github.com/noahburren/M324_Biketouren/pull/18) sieht Java 21 mit Spring Boot, Maven, JUnit und Spring Boot Test vor. Beide Services sollen dieselbe Sprache verwenden. Die Wahl steht zur Teamfreigabe aus.
+## Technologieentscheid
+
+**Vorgabe für die Umsetzung** · Java 21 mit Spring Boot, Maven und PostgreSQL 17. Bike-Service und Tour-Service sind unabhängig buildbar, testbar und deploybar.
+
+| Bereich | Wahl | Begründung |
+|---|---|---|
+| Web-APIs | Java 21, Spring Boot | Baut auf dem P1-Vorschlag auf. Einheitliches Setup und gleicher Build-Befehl für beide Services. [P1 (#18)](https://github.com/noahburren/M324_Biketouren/pull/18) |
+| Build und Tests | Maven, JUnit, Spring Boot Test | `mvn verify` lokal und in CI. Unit-Tests via Surefire, Integrationstests via Failsafe. |
+| Datenhaltung | PostgreSQL 17, je Service eine eigene Datenbank, ein eigener Datenbankbenutzer und ein eigenes persistentes Volume | Pflichtfelder per `NOT NULL`, Rahmennummer per `UNIQUE` absichern. [PostgreSQL Constraints](https://www.postgresql.org/docs/17/ddl-constraints.html) |
+| Git und CI | GitHub und GitHub Actions | Pull Requests und Pflichtchecks im bestehenden Repository. Je Service ein eigener Buildjob und ein eigener Testjob. [CI (#15)](https://github.com/noahburren/M324_Biketouren/issues/15) |
+| Release | GitHub Container Registry (GHCR) | Zwei versionierte Images pro Release. Docker Compose nutzt für die Abnahme die geprüften Release-Tags. |
+| Betrieb | Docker Compose auf einem vorhandenen Teamrechner | Gemeinsame lokale Abnahme mit der Lehrperson am Demo-Rechner über `localhost`. Externes Hosting und kostenpflichtige VMs sind nicht vorgesehen. [CD und lokale Abnahme (#16)](https://github.com/noahburren/M324_Biketouren/issues/16) |
 
 ## Aufbau
 
 ```mermaid
 flowchart LR
-    A[API-Client] --> B[Bike-Service]
-    A --> T[Tour-Service]
-    B --> D1[(Bike-DB)]
-    T --> D2[(Tour-DB)]
-    T -->|GET /bikes| B
+    A["API-Client auf dem Demo-Rechner"] -->|"localhost:8081"| B["Bike-Service"]
+    A -->|"localhost:8082"| T["Tour-Service"]
+    B --> D1[("Bike-Datenbank")]
+    T --> D2[("Tour-Datenbank")]
+    T -->|"HTTP GET /bikes"| B
 ```
 
-- Je Service ein Projekt, eine PostgreSQL-Datenbank und ein eigener DB-Benutzer. Lokal ist Docker Compose vorgesehen.
-- Die Bike-Datenbank soll die Rahmennummer mit `UNIQUE` absichern.
-- GitHub dient bereits als Git-Plattform. GitHub Actions soll jeden Service getrennt bauen und testen. GitLab CI wäre eine Alternative mit Plattformwechsel.
-- Für das Hosting ist ein Betrieb mit Containern und PostgreSQL vorgesehen. Anbieter, Kosten und Zugriff für die Lehrperson sind offen. [Deployment (#16)](https://github.com/noahburren/M324_Biketouren/issues/16)
+Der Tour-Service prüft die Bike-ID über die Bike-API im Compose-Netz. Jeder Service greift ausschliesslich auf seine eigene Datenbank zu. [Service-Setup · P2](../Code/README.md)
 
 ## Variantenvergleich
 
 | Kriterium | Java 21 / Spring Boot | C# / ASP.NET Core |
 |---|---|---|
-| Teamwissen und Aufwand | Erfahrung mit Java, Spring und Maven prüfen | Erfahrung mit C#, ASP.NET Core und .NET-CLI prüfen |
+| Aufwand | Baut auf dem vorhandenen Java-/Spring-Vorschlag auf | Umstieg auf .NET und neue Build-Konfiguration |
 | Build und Tests | Maven, JUnit und Spring Boot Test je Service | `dotnet build` und `dotnet test` je Service |
 | CI/CD | GitHub Actions mit Maven | GitHub Actions mit .NET-CLI |
 | Betrieb und Sicherheit | Container, PostgreSQL, separate DB-Zugänge, Secrets ausserhalb von Git | Gleicher Betriebsaufbau und gleiche Anforderungen an Zugänge und Secrets |
-| Risiko | Aufwand für den ersten DB-Integrationstest und Container-Start prüfen | Gleiche Probe mit dem .NET-Stack, damit das Team den Aufwand vergleichen kann |
+| Risiko | Erster DB-Integrationstest und Container-Start als Nachweis | Gleiche Nachweise mit geändertem Framework und Build-System |
 
-PostgreSQL passt zum Vorschlag, weil die Pflichtfelder und die eindeutige Rahmennummer in der Datenbank abgesichert werden können. MongoDB war als Alternative vorgesehen. [PostgreSQL Constraints](https://www.postgresql.org/docs/17/ddl-constraints.html)
-
-## Entscheid vorbereiten
-
-| Gegenstand | Prüfschritt | Festhalten |
+| Bereich | Wahl | Alternative und Aufwand |
 |---|---|---|
-| Stack | Mit beiden Kandidaten dieselbe kleine Probe ausführen: API starten, einen Datensatz speichern und einen DB-Integrationstest laufen lassen. | Benötigte Zeit, Hürden beim Setup und Resultat von Build und Test |
-| Infrastruktur | Zwei Services getrennt starten. Pro Service DB und Benutzer prüfen und die Bike-API-URL im Tour-Service ändern können. | Konfiguration, DB-Trennung und Ergebnis des Starts. [Setup (#11)](https://github.com/noahburren/M324_Biketouren/issues/11) |
-| Hosting | Kosten, zwei getrennte Deployments, DB-Trennung, Zugriff der Lehrperson und Verwaltung der Secrets prüfen. | Anbieter, Kosten und offene Risiken. [Deployment (#16)](https://github.com/noahburren/M324_Biketouren/issues/16) |
-| Entscheid | Resultate im Team vergleichen. | Gewählte Variante, verworfene Alternative und Begründung in [#2](https://github.com/noahburren/M324_Biketouren/issues/2) |
+| CI | GitHub Actions im bestehenden Repository | GitLab CI mit Migration der GitHub-Arbeitsweise. |
+| Datenhaltung | PostgreSQL mit DB-Constraints | MongoDB mit Dokumentvalidierung und Unique-Index. |
+| Abnahme | Compose auf dem Demo-Rechner für einen gemeinsamen Termin | Verwaltete Containerplattform bei dauerhaftem externem Zugriff. Kosten und DB-Trennung prüfen. |
 
 ## Quellen
 

@@ -2,42 +2,34 @@
 
 [Projektübersicht](../README.md) · [API und Akzeptanzfälle](../Dokumentation/Backlog.md#api-und-akzeptanzfälle)
 
-Service-Projekte und Workflows sind geplant. Die Tabellen zeigen die Prüfschritte und erwarteten Ergebnisse für die Umsetzung.
+**Umsetzungsstand** · Dieser Branch enthält in `Code/` die technische Dokumentation. Die Service-Projekte, Tests sowie CI und CD sind geplant. [Technologieentscheid](../Dokumentation/Technologie.md#technologieentscheid)
 
 ## Setup · P2
 
-| Baustein | Vorgesehen | Prüfung |
-|---|---|---|
-| Bike-Service | `Code/bike-service/`, eigener API-Port, eigene PostgreSQL-DB und eigener DB-Benutzer | Service einzeln bauen, testen und starten. `GET /bikes` auf einer leeren DB liefert `200` und `[]`, sobald US2 umgesetzt ist. |
-| Tour-Service | `Code/tour-service/`, eigener API-Port, eigene PostgreSQL-DB und eigener DB-Benutzer | Service separat bauen, testen und starten. Die Basis-URL der Bike-API ist konfigurierbar und wird bei US3 für die Bike-Prüfung verwendet. |
-| Konfiguration | API-Ports, DB-Verbindungen und Zugangsdaten je Service | Startanleitung mit Voraussetzungen und Beispielwerten ergänzen. Zugangsdaten lokal oder über Secrets bereitstellen. |
+Beide Services verwenden Java 21, Spring Boot und Maven. Jeder Service lässt sich unabhängig bauen, testen und deployen. [Service- und Datenbank-Setup (#11)](https://github.com/noahburren/M324_Biketouren/issues/11)
 
-Bei Freigabe des Java-/Maven-Vorschlags dient `mvn verify` im jeweiligen Service-Verzeichnis als lokaler und automatisierter Prüfschritt. Integrationstests müssen dafür im Maven-Lifecycle eingebunden sein. [Setup (#11)](https://github.com/noahburren/M324_Biketouren/issues/11) · [Maven Build Lifecycle](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html)
-
-## Pull Request · P3
-
-| Prüfebene | Beispiele | Nachweis im PR |
-|---|---|---|
-| Unit-Test | Radhöhe `0`, Start = Ziel, Endzeit genau zur Startzeit | Name des fehlgeschlagenen oder bestandenen Tests |
-| Integrationstest | Doppelte Rahmennummer mit Test-DB, leere Bike-Liste, Bike-API unerreichbar und keine Tour gespeichert | Testlauf mit Service und reproduzierbarem Testdatenstand |
-| CI | Build und Tests in zwei getrennten Jobs, je einer für Bike und Tour | Link zum Actions-Lauf mit beiden Checks |
-
-**Geplante Probe für den Merge-Schutz**
-
-Voraussetzung ist, dass die beiden Checks in GitHub für `main` erforderlich sind.
-
-1. Im Test-PR für Radhöhe `0` vorübergehend `201` statt `400` erwarten. Der Bike-Check muss fehlschlagen und der Merge gesperrt sein.
-2. Erwartung auf `400` zurücksetzen und erneut pushen. Den erfolgreichen Lauf und die Freigabe der erforderlichen Checks dokumentieren.
-3. Beide Actions-Läufe im PR verlinken. Die absichtlich falsche Erwartung bleibt im Test-PR-Verlauf.
-
-Für den Einstieg sollen beide Jobs bei jedem Pull Request auf `main` starten. So liefern auch reine Doku-PRs beide erforderlichen Checks. [CI (#15)](https://github.com/noahburren/M324_Biketouren/issues/15) · [GitHub · Übersprungene Workflows](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs)
-
-## Deployment · Smoke-Test
-
-| Schritt | Erwartetes Ergebnis |
+| Baustein | Geplante Konfiguration |
 |---|---|
-| 1 · `POST /bikes` mit neuer Test-Rahmennummer | `201`. Bike-ID aus der Antwort übernehmen. |
-| 2 · `GET /bikes` | `200`. Die zurückgegebene Liste enthält die Bike-ID aus Schritt 1. |
-| 3 · `POST /tours` mit dieser Bike-ID und gültigen Tourdaten | `201`. Antwort enthält die gespeicherte Tour. |
+| Bike-Service | `Code/bike-service/`, Host-Port `8081` |
+| Tour-Service | `Code/tour-service/`, Host-Port `8082` |
+| Datenbanken | PostgreSQL 17 mit je eigener Datenbank, eigenem Datenbankbenutzer und eigenem persistentem Volume. |
+| Docker Compose | DB-Zugänge und Bike-API-URL per Umgebungsvariablen konfigurierbar. Der Tour-Service verwendet im Compose-Netz den Servicenamen und den internen Port des Bike-Service für `GET /bikes`. Jeder Service greift ausschliesslich auf seine eigene Datenbank zu. |
+| Zugangsdaten | Secrets ausserhalb von Git halten und über die Laufzeitkonfiguration bereitstellen. |
 
-Für den Nachweis Umgebung, Release-Tag oder Commit, HTTP-Status pro Schritt und den Link zum Deployment-Lauf festhalten. Bei Fehlern zuerst die Logs des betroffenen Service prüfen, bei Schritt 3 zusätzlich die konfigurierte Bike-API-URL und deren Erreichbarkeit. [Deployment (#16)](https://github.com/noahburren/M324_Biketouren/issues/16)
+Mit dem Setup sind die benötigten Einstellungen und die Schritte für den unabhängigen lokalen Start je Service zu dokumentieren.
+
+## Build und Tests · CI
+
+- Je Service `mvn verify` im eigenen Verzeichnis ausführen. Die Tests verwenden JUnit und Spring Boot Test. Maven Surefire führt die Unit-Tests aus, Maven Failsafe die Integrationstests. [Maven Failsafe](https://maven.apache.org/surefire/maven-failsafe-plugin/)
+- Für GitHub Actions sind je Service ein eigener Buildjob und ein eigener Testjob mit Java 21 vorgesehen. Auch in CI prüft `mvn verify` beide Services unabhängig. Datenbankabhängige Tests müssen mit PostgreSQL 17 reproduzierbar sein.
+- Die Prüfungen erscheinen im Pull Request, die Logs sind je Service nachvollziehbar und fehlgeschlagene Tests verhindern die Freigabe. [Continuous Integration (#15)](https://github.com/noahburren/M324_Biketouren/issues/15)
+
+## Release und lokale Abnahme · CD
+
+Pro geprüftem Release ist je ein versioniertes Image für den Bike-Service und den Tour-Service in der GitHub Container Registry (GHCR) vorgesehen. Auf dem Demo-Rechner startet Docker Compose beide Services mit geprüften Release-Tags und getrennten Datenbanken. Die Services bleiben separat deploybar. Start, Deployment und Fehleranalyse sind mit der Umsetzung zu dokumentieren. [Continuous Delivery und lokale Abnahme (#16)](https://github.com/noahburren/M324_Biketouren/issues/16)
+
+Für den lokalen Smoke-Test sind diese Schritte vorgesehen:
+
+1. Über `POST /bikes` auf `localhost:8081` ein Bike erfassen. Erwartet wird HTTP `201` mit dem gespeicherten Bike und seiner ID.
+2. Über `GET /bikes` auf `localhost:8081` alle Bikes abrufen. Erwartet wird HTTP `200` mit einer Liste, die das erfasste Bike enthält.
+3. Über `POST /tours` auf `localhost:8082` eine Tour mit dieser Bike-ID erfassen. Erwartet wird HTTP `201` mit der gespeicherten Tour.
