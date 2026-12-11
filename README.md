@@ -1,4 +1,4 @@
-﻿# M324_Biketouren
+# M324_Biketouren
 
 Web-APIs für Bikes und Biketouren im Modul M324. Den Umfang und die Akzeptanzkriterien findet ihr im [Backlog](Dokumentation/Backlog.md).
 
@@ -12,12 +12,13 @@ Web-APIs für Bikes und Biketouren im Modul M324. Den Umfang und die Akzeptanzkr
 
 ## Projektstatus
 
-- Dokumentiert sind der [P1-Technologievorschlag](Dokumentation/Technologie.md), der [Backlog](Dokumentation/Backlog.md) und [D2 zu Branching und SemVer](Dokumentation/Branching-Strategie-und-Semantic-Versioning.md).
-- Als Nächstes steht der Technologieentscheid im Team an. Darauf baut das Setup der zwei Services auf. [Technologieentscheid (#2)](https://github.com/noahburren/M324_Biketouren/issues/2) · [Setup (#11)](https://github.com/noahburren/M324_Biketouren/issues/11)
+- **Stack** · Java 21, Spring Boot und PostgreSQL 17. [Technologieentscheid](Dokumentation/Technologie.md#technologieentscheid)
+- **CI und Abnahme** · GitHub Actions, GHCR und Docker Compose auf dem Demo-Rechner. [Technologieentscheid](Dokumentation/Technologie.md#technologieentscheid)
+- **Umsetzung** · Zwei getrennte Services mit eigener Datenbank. Gemeinsame Abnahme am Demo-Rechner. [Setup (#11)](https://github.com/noahburren/M324_Biketouren/issues/11) · [Deployment (#16)](https://github.com/noahburren/M324_Biketouren/issues/16)
 
 ## Einstieg
 
-- [Setup, CI und Smoke-Test](Code/README.md)
+- [Service-Setup](Code/README.md)
 - [Projektdokumentation](Dokumentation/README.md)
 - [Theorie](Theorie/README.md)
 - [Arbeitsprozesse und Rotation](Dokumentation/Arbeitsprozesse.md)

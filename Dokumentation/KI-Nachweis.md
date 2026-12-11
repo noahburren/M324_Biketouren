@@ -64,16 +64,18 @@
 
 - **Tools und Zweck.** ChatGPT / Codex für den Variantenvergleich und den Backlog. Grundlage waren die vorhandene Technologievorlage, die P1-Issues und die drei vorgegebenen User Stories.
 - **Aus dem Vorschlag übernommen.** Gleiche Sprache für beide Services, getrennte PostgreSQL-Datenbanken, Prüfung der Bike-ID per API, Builds und Tests pro Service.
-- **Prüfung und Teamentscheid.** Der Vorschlag und die referenzierten Issues sind in [PR #18](https://github.com/noahburren/M324_Biketouren/pull/18) dokumentiert. Die technischen Quellen und die noch offenen Prüfungen stehen im [Technologievergleich](Technologie.md). Die endgültige Auswahl liegt beim Team. [Entscheid (#2)](https://github.com/noahburren/M324_Biketouren/issues/2)
+- **Prüfung und Teamentscheid.** Der Vorschlag und die referenzierten Issues sind in [PR #18](https://github.com/noahburren/M324_Biketouren/pull/18) dokumentiert. Die technischen Quellen und die noch offenen Prüfungen stehen im [Technologievergleich](Technologie.md). Die Auswahl war zu diesem Zeitpunkt noch nicht dokumentiert. [Entscheid (#2)](https://github.com/noahburren/M324_Biketouren/issues/2)
 
 ## Projektdoku aufräumen
 
 - **Tool und Startplan.** Codex. Vorgabe war, überholte Platzhalter und Wiederholungen abzubauen, die Stichpunkte des Moduls zu erhalten und den Theorieordner beizubehalten.
 - **Vorschläge und Umsetzung.** P1 aus dem vorhandenen Branch `technologien` in die Navigation übernehmen, Aufgaben mit Akzeptanzkriterien im Backlog verlinken und Git-Regeln einmal bei D2 erklären. Einen fertigen Technologieentscheid oder bestandene CI-Prüfungen aus dem Plan abzuleiten wurde verworfen.
-- **Geprüft.** Vorschlag und Backlog aus `2cb10ef` mit PR #18 und den GitHub-Issues abgeglichen. Markdown-Verweise und Diff lokal geprüft. Die Technologie-Freigabe und die Bestätigung des Kanban-Links bleiben beim Team.
+- **Geprüft.** Vorschlag und Backlog aus `2cb10ef` mit PR #18 und den GitHub-Issues abgeglichen. Markdown-Verweise und Diff lokal geprüft. Zu diesem Zeitpunkt waren Technologieentscheid und Kanban-Link im Team noch zu klären.
 
-## Technische Überarbeitung und P3-Prüfplan
+## Technologieentscheid
 
-- **Tool und Vorgabe.** Codex. Die Projektdoku sollte die API-Fälle, Setup-Prüfungen und den Smoke-Test kompakt zeigen.
-- **Vorschläge.** Für die geplante CI-Probe den Grenzfall Radhöhe `0` aus US1 übernommen. Der Distanzfilter aus T3 wurde für P3 verworfen, weil er ausserhalb der API-Stories liegt. Für den ersten Workflow wurden `paths`-Filter auf Ebene der erforderlichen Workflows verworfen.
-- **Geprüft.** Statuscode `400` mit [US1 (#12)](https://github.com/noahburren/M324_Biketouren/issues/12) abgeglichen. Für die Merge-Sperre sind erforderliche Checks nötig. Ein wegen `paths` übersprungener Workflow kann den erforderlichen Check auf `Pending` lassen. Ablauf und ausstehende Nachweise stehen bei der [P3-CI-Probe](../Code/README.md#pull-request--p3). [GitHub · Statusprüfungen](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) · [GitHub · übersprungene Workflows](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs)
+- **Tool und Zweck.** Codex hat offene Technologiewahlen und die Werkzeugwahl für das Review konkretisiert.
+- **Ausgangsplan und Vorgabe.** Im Stand `eae6456` waren Java 21, Spring Boot, Maven, zwei getrennte PostgreSQL-Datenbanken und Docker Compose vorgesehen. Issue #15 gab GitHub Actions vor. Der Auftrag war, offene Punkte lokal zu ergänzen und die Änderungen vor einem Commit zu prüfen.
+- **KI-Ausgabe und Anpassung.** Surefire/Failsafe, PostgreSQL 17 in CI, zwei getrennte Jobs und separate GHCR-Images ergänzt. Auf Wunsch die Linux-VM im Entwurf durch Docker Compose auf dem Demo-Rechner ersetzt, den Technologieentscheid ausformuliert und den vorgezogenen CI/CD-Prüfplan auf Wunsch entfernt.
+- **Validierung.** Den Plan mit den Akzeptanzkriterien aus #2, #11, #15 und #16 sowie mit der verlinkten GitHub-, Maven- und Docker-Dokumentation abgeglichen. Service-Builds, CI und Deployment sind noch umzusetzen und praktisch zu prüfen. [Technologie und Quellen](Technologie.md) · [Service-Setup](../Code/README.md)
+- **Eigener Entscheid.** Der Auftraggeber wählte Docker Compose für die gemeinsame Abnahme und erklärte den dokumentierten Technologieentscheid zur Vorgabe für die Umsetzung.

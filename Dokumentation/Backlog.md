@@ -18,9 +18,7 @@ Bei der Umsetzung sind die JSON-Feldnamen, das Fehlerformat, die konkreten Statu
 
 | Schritt | Issues | Voraussetzung |
 |---|---|---|
-| P1 · Umfang und Stack | [Projektziel (#1)](https://github.com/noahburren/M324_Biketouren/issues/1), [Technologieentscheid (#2)](https://github.com/noahburren/M324_Biketouren/issues/2) | Entscheidung im Team |
+| P1 · Umfang und Stack | [Projektziel (#1)](https://github.com/noahburren/M324_Biketouren/issues/1), [Technologieentscheid (#2)](https://github.com/noahburren/M324_Biketouren/issues/2) | [Technologieentscheid dokumentiert](Technologie.md#technologieentscheid) |
 | P1 · Organisation | [README (#3)](https://github.com/noahburren/M324_Biketouren/issues/3), [Arbeitsprozess (#4)](https://github.com/noahburren/M324_Biketouren/issues/4), [Zugriffe (#5)](https://github.com/noahburren/M324_Biketouren/issues/5), [Fachgespräch (#6)](https://github.com/noahburren/M324_Biketouren/issues/6) | Parallel zu Umfang und Stack |
 | P2 · Setup | [Service-Projekte und Datenbanken (#11)](https://github.com/noahburren/M324_Biketouren/issues/11) | Technologieentscheid |
 | P2 · API | US1 → US2 → US3 | Bike-Service und Datenmodell für US1/US2, Tour-Service und laufende Bike-API für den gemeinsamen Test von US3 |
-| P3 · CI | [Build und Tests (#15)](https://github.com/noahburren/M324_Biketouren/issues/15) | Parallel zur API-Umsetzung ab Service-Grundstruktur |
-| CD · Deployment | [Bereitstellung und Smoke-Test (#16)](https://github.com/noahburren/M324_Biketouren/issues/16) | US1–3, funktionierende CI und geklärtes Hosting |
