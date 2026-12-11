@@ -4,7 +4,7 @@
 
 Dieser Ordner sammelt gemeinsame Theorie, kurze Erklärungen und externe Quellen, die für das Biketouren-Projekt tatsächlich relevant sind.
 
-- [T1 - CALMS und The Three Ways](T1_CALMS_Three_Ways.md) – Arbeitsvorlage zur Fallstudie und zum Transfer auf das Biketouren-Projekt
+- [T1 - CALMS und The Three Ways](T1_CALMS_Three_Ways.md) – Auswertung der Fallstudie und Transfer auf das Biketouren-Projekt
 - [T2 - Devops Prozesse](T2_Devops-Prozesse.md)
 - [T3 – Continuous Integration](T3_Continous-integration.md) – gemeinsames Theoriedokument
 

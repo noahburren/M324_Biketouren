@@ -1,4 +1,4 @@
-# AI usage rules for the M324 team project
+ AI usage rules for the M324 team project
 
 These rules apply to all AI assistance in this repository. They follow the M324 KI-Nutzungsrahmen.
 
