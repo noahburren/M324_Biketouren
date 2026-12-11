@@ -1,4 +1,6 @@
-## KI-Nachweis
+# KI-Nachweis
+
+## Zeitlogging und GitHub
 
 **KI-Tool:** Codex
 
@@ -22,12 +24,56 @@
 
 ## T3 – Continuous Integration
 
-**KI-Tool.** Codex hat diesen Nachweis anhand unserer Angaben formuliert. Die für T3 eingesetzten KI-Tools sind hier nicht namentlich erfasst.
+### KI-Nachweis
 
-**Eigener Startplan.** Wir haben die Themen im Team aufgeteilt. Jedes Teammitglied hat zwei Themen individuell bearbeitet und seine Beiträge in der gemeinsamen T3-Dokumentation zusammengeführt.
+- **Auftrag.** Den gemeinsamen [T3-Theoriebeitrag](../Theorie/T3_Continous-integration.md) zu Continuous Integration erarbeiten. Dieser Nachweis verwendet das Diagramm in Abschnitt 5 als Beispiel.
+- **KI-Tool und Zweck.** Der ursprüngliche Nachweis (`84816b5`) nennt KI-Hilfe für Gliederung, Recherche und Diagramme. Die Tools der Einzelbeiträge sind dort nicht benannt. Codex hat den Nachweis formuliert und das Beispiel in Abschnitt 5 nachträglich geprüft.
+- **Eigener Startplan ohne KI.** Die T3-Fragen im Team aufteilen, je Person zwei Themen bearbeiten und die Beiträge zusammenführen. `f20e620` ist der erste sichtbare T3-Commit. Ein früherer eigener Versuch ohne KI ist im Verlauf nicht belegt.
+- **Höchste belegte Hilfestufe.** 4 · Review für die nachträgliche Prüfung des Beispiels. Für die ursprünglichen Einzelbeiträge ist die Hilfestufe offen.
 
-**Zweck und wichtigste KI-Ausgaben.** Die KI unterstützte uns mit Vorschlägen für die Gliederung, Hinweisen für die Recherche und Ideen für grafische Darstellungen.
+### KI-Nutzung
 
-**Übernahme und eigene Entscheidung.** Wir nutzten die KI-Hilfe für die Struktur, die Recherche und die Visualisierung. Die Arbeitsteilung und die Auswahl der Inhalte für die jeweiligen Themen lagen bei uns. Einzelne angepasste oder verworfene Vorschläge sind hier nicht festgehalten.
+- **Kurzfassung.** KI-Hilfe für Gliederung und Darstellung der T3-Themen. Der genaue ursprüngliche Prompt ist nicht dokumentiert.
+- **Übernommen.** Die Themen wurden nach den T3-Fragen gegliedert. Abschnitt 5 zeigt als Mermaid-Diagramm, wie Issue, Branch, Commits und Merge zusammenhängen.
+- **Angepasst.** Der spätere T3-Überarbeitungsbranch (`0ca1c0a`) behielt das Diagramm bei und ersetzte darin «Merge Request» durch «Pull Request». Er ergänzte GitHub-Quellen für den Projektbezug. Der Diff zeigt die Änderung. Wie der ursprüngliche Wortlaut entstand, ist offen.
 
-**Validierung.** Die [T3-Dokumentation](../Theorie/T3_Continous-integration.md) enthält Themenabschnitte, Quellenangaben und Mermaid-Diagramme. Welche KI-Hinweise wir anhand welcher Quellen fachlich überprüft haben, ist hier noch nicht festgehalten.
+### Validierung
+
+- **Prüfung.** Abschnitt 5 der [T3-Fassung im aktuellen Branch](../Theorie/T3_Continous-integration.md#5-verknüpfung-von-commits-und-branches-mit-user-stories) mit `0ca1c0a` und dem [D2-Beispiel zu US1](Branching-Strategie-und-Semantic-Versioning.md#beispiel-mit-us1) verglichen. Die Wirkung von `Closes #12` in der PR-Beschreibung anhand der [GitHub-Dokumentation](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword) geprüft.
+- **Resultat.** Die aktuelle T3-Fassung verwendet GitLab-Begriffe. Die spätere Branch-Fassung passt in Abschnitt 5 zur GitHub-Arbeitsweise in D2. Auf GitHub wird das Issue beim Merge des verknüpften PR in den Standardbranch geschlossen.
+- **Korrektur nach der Prüfung.** Im Nachweis die beiden T3-Fassungen klar benannt und die Bedingung für `Closes #12` ergänzt.
+
+### Eigenleistung
+
+- **Entscheid im Team.** Das Team teilte die Themen auf und wählte die Inhalte der Einzelbeiträge.
+- **Für das Fachgespräch.** An Abschnitt 5 erklären, wozu die Issue-ID im Branch-Namen dient und was `Closes #12` im Pull Request bewirkt.
+
+### Reflexion
+
+- **Nutzen der KI-Hilfe.** Das Diagramm stellt die Verbindung vom Issue bis zum Merge in wenigen Schritten dar.
+- **Grenze der Darstellung.** Das Diagramm zeigt den Zusammenhang. Die Bedingungen für das automatische Schliessen eines Issues ergeben sich aus den Regeln der Plattform.
+- **Eigener Rückblick.** Nach der Übung festhalten, was beim Erklären des Unterschieds zwischen Issue-Referenz und automatischem Schliessen neu war.
+
+### Selbstprüfung ohne KI
+
+- **Veränderter Fall.** Ein Pull Request enthält `Closes #14`, zielt aber auf einen temporären Branch. Ohne Chat erklären, was mit Issue #14 passiert und was sich bei einem PR in den Standardbranch ändert.
+- **Eigene Auswertung.** Festhalten, was selbstständig erklärt werden konnte und bei welchem Schritt eine Quelle nötig war.
+- **Nächste Übung.** In einem vorhandenen Pull Request prüfen, wo das zugehörige Issue und der Zielbranch sichtbar sind.
+
+## P1 · Technologie und Backlog
+
+- **Tools und Zweck.** ChatGPT / Codex für den Variantenvergleich und den Backlog. Grundlage waren die vorhandene Technologievorlage, die P1-Issues und die drei vorgegebenen User Stories.
+- **Aus dem Vorschlag übernommen.** Gleiche Sprache für beide Services, getrennte PostgreSQL-Datenbanken, Prüfung der Bike-ID per API, Builds und Tests pro Service.
+- **Prüfung und Teamentscheid.** Der Vorschlag und die referenzierten Issues sind in [PR #18](https://github.com/noahburren/M324_Biketouren/pull/18) dokumentiert. Die technischen Quellen und die noch offenen Prüfungen stehen im [Technologievergleich](Technologie.md). Die endgültige Auswahl liegt beim Team. [Entscheid (#2)](https://github.com/noahburren/M324_Biketouren/issues/2)
+
+## Projektdoku aufräumen
+
+- **Tool und Startplan.** Codex. Vorgabe war, überholte Platzhalter und Wiederholungen abzubauen, die Stichpunkte des Moduls zu erhalten und den Theorieordner beizubehalten.
+- **Vorschläge und Umsetzung.** P1 aus dem vorhandenen Branch `technologien` in die Navigation übernehmen, Aufgaben mit Akzeptanzkriterien im Backlog verlinken und Git-Regeln einmal bei D2 erklären. Einen fertigen Technologieentscheid oder bestandene CI-Prüfungen aus dem Plan abzuleiten wurde verworfen.
+- **Geprüft.** Vorschlag und Backlog aus `2cb10ef` mit PR #18 und den GitHub-Issues abgeglichen. Markdown-Verweise und Diff lokal geprüft. Die Technologie-Freigabe und die Bestätigung des Kanban-Links bleiben beim Team.
+
+## Technische Überarbeitung und P3-Prüfplan
+
+- **Tool und Vorgabe.** Codex. Die Projektdoku sollte die API-Fälle, Setup-Prüfungen und den Smoke-Test kompakt zeigen.
+- **Vorschläge.** Für die geplante CI-Probe den Grenzfall Radhöhe `0` aus US1 übernommen. Der Distanzfilter aus T3 wurde für P3 verworfen, weil er ausserhalb der API-Stories liegt. Für den ersten Workflow wurden `paths`-Filter auf Ebene der erforderlichen Workflows verworfen.
+- **Geprüft.** Statuscode `400` mit [US1 (#12)](https://github.com/noahburren/M324_Biketouren/issues/12) abgeglichen. Für die Merge-Sperre sind erforderliche Checks nötig. Ein wegen `paths` übersprungener Workflow kann den erforderlichen Check auf `Pending` lassen. Ablauf und ausstehende Nachweise stehen bei der [P3-CI-Probe](../Code/README.md#pull-request--p3). [GitHub · Statusprüfungen](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) · [GitHub · übersprungene Workflows](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs)

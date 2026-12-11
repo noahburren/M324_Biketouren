@@ -1,24 +1,13 @@
 # Projektdokumentation
 
-> Zurück zur [Übersicht](../README.md)
+[Projektübersicht](../README.md)
 
-Dieser Ordner enthält die gemeinsame Dokumentation des Biketouren-Projekts. Er dient als Einstiegspunkt für Arbeitsprozesse, Entscheide und später ergänzte technische sowie betriebliche Unterlagen.
-
-## Vorhandene Dokumente
-
-- [KI-Nachweis](KI-Nachweis.md)
-- [Arbeitsprozesse](Arbeitsprozesse.md): vorgeschlagener Ablauf von Backlog bis Done sowie gemeinsame Qualitätsgrundsätze
-- [Technologie- und Infrastrukturentscheid](Technologie.md): neutrale Vorlage für den späteren Teamentscheid
-
-## Vorgesehene Dokumentation
-
-Die folgenden Inhalte werden bei Bedarf als eigene Dokumente ergänzt und von hier verlinkt:
-
-- **Architektur:** Systemkontext, Komponenten, Schnittstellen und wichtige Architekturentscheide
-- **Tests:** Teststrategie, Teststufen, Verantwortlichkeiten und Nachweise
-- **Betrieb:** lokale Ausführung, Deployment, Monitoring, Support und Wiederherstellung
-- **Entscheide:** nachvollziehbare Entscheidungsprotokolle mit Alternativen und Trade-offs
-- **Anforderungen:** bestätigte Projektbeschreibung, User Stories und Akzeptanzkriterien
-- **Lokales Setup:** bestätigte Installations- und Startanleitung
-
-**TODO: Vom Team ergänzen:** Benötigte Dokumente, Ablageform und Verantwortlichkeiten gemeinsam bestätigen. Fachliche Anforderungen, Architektur, Testvorgehen, Betrieb sowie Technologie und Infrastruktur sind noch nicht beschlossen.
+| Thema | Wo nachschlagen? |
+|---|---|
+| Projektziel und User Stories | [Backlog](Backlog.md) mit den GitHub-Issues und Akzeptanzkriterien |
+| P1 · Technologie und Infrastruktur | [Varianten, Vorschlag und offene Prüfungen](Technologie.md) |
+| Zusammenarbeit | [Kanban, Definition of Ready und Definition of Done](Arbeitsprozesse.md) |
+| D2 · Git und Releases | [Branching-Strategie und Semantic Versioning](Branching-Strategie-und-Semantic-Versioning.md) |
+| Umsetzung und Abnahme | [Setup, CI-Probe und Smoke-Test](../Code/README.md) |
+| T3 · Theorie und KI-Einsatz | [T3-Beitrag](../Theorie/T3_Continous-integration.md) · [T3-KI-Nachweis](KI-Nachweis.md#t3--continuous-integration) |
+| Weitere KI-Nachweise | [KI-Nachweis](KI-Nachweis.md) |
