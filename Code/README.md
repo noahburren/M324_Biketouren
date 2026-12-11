@@ -2,16 +2,34 @@
 
 [Projektübersicht](../README.md) · [API und Akzeptanzfälle](../Dokumentation/Backlog.md#api-und-akzeptanzfälle)
 
-**Stand** · Setup geplant. [Technologieentscheid](../Dokumentation/Technologie.md#technologieentscheid)
+**Umsetzungsstand** · Dieser Branch enthält in `Code/` die technische Dokumentation. Die Service-Projekte, Tests sowie CI und CD sind geplant. [Technologieentscheid](../Dokumentation/Technologie.md#technologieentscheid)
 
 ## Setup · P2
 
-| Baustein | Konfiguration | Prüfung |
-|---|---|---|
-| Bike-Service | `Code/bike-service/`, Host-Port `8081` | Separater Build und Start. Ab US2 liefert `GET /bikes` bei leerer DB `200` und `[]`. |
-| Tour-Service | `Code/tour-service/`, Host-Port `8082` | Separater Build und Start. Bike-API-URL für US3 umstellbar. |
-| Datenbanken | PostgreSQL 17, je Service eigene DB, eigener DB-Benutzer und persistentes Volume | Je Service nur den zugehörigen DB-Zugang verwenden. |
-| Laufzeit | Docker Compose, Ports, DB-Zugänge und Bike-API-URL via Umgebungsvariablen | Im Compose-Netz nutzt Tour den Servicenamen und internen Port der Bike-API. Secrets ausserhalb von Git. |
-| Lokaler Build | `mvn verify` im jeweiligen Service-Verzeichnis | Unit-Tests via Surefire, Integrationstests via Failsafe. |
+Beide Services verwenden Java 21, Spring Boot und Maven. Jeder Service lässt sich unabhängig bauen, testen und deployen. [Service- und Datenbank-Setup (#11)](https://github.com/noahburren/M324_Biketouren/issues/11)
 
-[Setup (#11)](https://github.com/noahburren/M324_Biketouren/issues/11) · [Maven Failsafe](https://maven.apache.org/surefire/maven-failsafe-plugin/)
+| Baustein | Geplante Konfiguration |
+|---|---|
+| Bike-Service | `Code/bike-service/`, Host-Port `8081` |
+| Tour-Service | `Code/tour-service/`, Host-Port `8082` |
+| Datenbanken | PostgreSQL 17 mit je eigener Datenbank, eigenem Datenbankbenutzer und eigenem persistentem Volume. |
+| Docker Compose | DB-Zugänge und Bike-API-URL per Umgebungsvariablen konfigurierbar. Der Tour-Service verwendet im Compose-Netz den Servicenamen und den internen Port des Bike-Service für `GET /bikes`. Jeder Service greift ausschliesslich auf seine eigene Datenbank zu. |
+| Zugangsdaten | Secrets ausserhalb von Git halten und über die Laufzeitkonfiguration bereitstellen. |
+
+Mit dem Setup sind die benötigten Einstellungen und die Schritte für den unabhängigen lokalen Start je Service zu dokumentieren.
+
+## Build und Tests · CI
+
+- Je Service `mvn verify` im eigenen Verzeichnis ausführen. Die Tests verwenden JUnit und Spring Boot Test. Maven Surefire führt die Unit-Tests aus, Maven Failsafe die Integrationstests. [Maven Failsafe](https://maven.apache.org/surefire/maven-failsafe-plugin/)
+- Für GitHub Actions sind je Service ein eigener Buildjob und ein eigener Testjob mit Java 21 vorgesehen. Auch in CI prüft `mvn verify` beide Services unabhängig. Datenbankabhängige Tests müssen mit PostgreSQL 17 reproduzierbar sein.
+- Die Prüfungen erscheinen im Pull Request, die Logs sind je Service nachvollziehbar und fehlgeschlagene Tests verhindern die Freigabe. [Continuous Integration (#15)](https://github.com/noahburren/M324_Biketouren/issues/15)
+
+## Release und lokale Abnahme · CD
+
+Pro geprüftem Release ist je ein versioniertes Image für den Bike-Service und den Tour-Service in der GitHub Container Registry (GHCR) vorgesehen. Auf dem Demo-Rechner startet Docker Compose beide Services mit geprüften Release-Tags und getrennten Datenbanken. Die Services bleiben separat deploybar. Start, Deployment und Fehleranalyse sind mit der Umsetzung zu dokumentieren. [Continuous Delivery und lokale Abnahme (#16)](https://github.com/noahburren/M324_Biketouren/issues/16)
+
+Für den lokalen Smoke-Test sind diese Schritte vorgesehen:
+
+1. Über `POST /bikes` auf `localhost:8081` ein Bike erfassen. Erwartet wird HTTP `201` mit dem gespeicherten Bike und seiner ID.
+2. Über `GET /bikes` auf `localhost:8081` alle Bikes abrufen. Erwartet wird HTTP `200` mit einer Liste, die das erfasste Bike enthält.
+3. Über `POST /tours` auf `localhost:8082` eine Tour mit dieser Bike-ID erfassen. Erwartet wird HTTP `201` mit der gespeicherten Tour.

@@ -39,8 +39,8 @@
 
 ### Validierung
 
-- **Prüfung.** Abschnitt 5 der [T3-Fassung im aktuellen Branch](../Theorie/T3_Continous-integration.md#5-verknüpfung-von-commits-und-branches-mit-user-stories) mit `0ca1c0a` und dem [D2-Beispiel zu US1](Branching-Strategie-und-Semantic-Versioning.md#beispiel-mit-us1) verglichen. Die Wirkung von `Closes #12` in der PR-Beschreibung anhand der [GitHub-Dokumentation](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword) geprüft.
-- **Resultat.** Die aktuelle T3-Fassung verwendet GitLab-Begriffe. Die spätere Branch-Fassung passt in Abschnitt 5 zur GitHub-Arbeitsweise in D2. Auf GitHub wird das Issue beim Merge des verknüpften PR in den Standardbranch geschlossen.
+- **Prüfung.** Abschnitt 5 der [damals geprüften T3-Fassung](../Theorie/T3_Continous-integration.md#5-verknüpfung-von-commits-und-branches-mit-user-stories) mit `0ca1c0a` und dem [D2-Beispiel zu US1](Branching-Strategie-und-Semantic-Versioning.md#beispiel-mit-us1) verglichen. Die Wirkung von `Closes #12` in der PR-Beschreibung anhand der [GitHub-Dokumentation](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword) geprüft.
+- **Resultat.** Die damals verglichenen Fassungen unterschieden sich in der Plattformterminologie. Die spätere Branch-Fassung passte in Abschnitt 5 zur GitHub-Arbeitsweise in D2. Auf GitHub wird das Issue beim Merge des verknüpften PR in den Standardbranch geschlossen.
 - **Korrektur nach der Prüfung.** Im Nachweis die beiden T3-Fassungen klar benannt und die Bedingung für `Closes #12` ergänzt.
 
 ### Eigenleistung
@@ -79,3 +79,10 @@
 - **KI-Ausgabe und Anpassung.** Surefire/Failsafe, PostgreSQL 17 in CI, zwei getrennte Jobs und separate GHCR-Images ergänzt. Auf Wunsch die Linux-VM im Entwurf durch Docker Compose auf dem Demo-Rechner ersetzt, den Technologieentscheid ausformuliert und den vorgezogenen CI/CD-Prüfplan auf Wunsch entfernt.
 - **Validierung.** Den Plan mit den Akzeptanzkriterien aus #2, #11, #15 und #16 sowie mit der verlinkten GitHub-, Maven- und Docker-Dokumentation abgeglichen. Service-Builds, CI und Deployment sind noch umzusetzen und praktisch zu prüfen. [Technologie und Quellen](Technologie.md) · [Service-Setup](../Code/README.md)
 - **Eigener Entscheid.** Der Auftraggeber wählte Docker Compose für die gemeinsame Abnahme und erklärte den dokumentierten Technologieentscheid zur Vorgabe für die Umsetzung.
+
+## Projektdokumentation · MVP, Architektur und Abnahme
+
+- **Tool, Zweck und Ausgangsplan.** Codex hat die bestehende Dokumentation sprachlich und strukturell überarbeitet. Der Auftrag gab die Issues #11–#16, die drei Backend-User-Stories, den bestehenden Technologieentscheid und das GitHub Project als Grundlage vor. Ausgangsstand war Commit `a325a22`.
+- **KI-Ausgabe und Anpassungen im Entwurf.** Codex hat die Akzeptanzkriterien aus den Issues in den Backlog übertragen, die Reihenfolge für CI und CD ergänzt, den geplanten vom vorhandenen Stand abgegrenzt und veraltete Projektbeispiele in der Theorie auf den MVP bezogen.
+- **Validierung durch Codex.** Die Angaben wurden mit den GitHub-Issues und den Dateien im Branch abgeglichen. Der lokale Check umfasste den Markdown-Diff, interne Links und Überschriftenanker sowie die Zuordnung der Issue-Links. Der Zugriff auf das GitHub Project liess sich dabei nicht prüfen. Service-Builds, Tests, CI/CD und die lokale Abnahme wurden in dieser Überarbeitung nicht ausgeführt.
+- **Vorgaben und ausstehender Teamentscheid.** Der Auftraggeber hat den Projektumfang, den Technologiestack und die lokale Abnahme vorgegeben. Das Team prüft den Entwurf, den Zugriff auf das Kanban-Board und dessen Statusspalten. Die offenen API-Details legt das Team vor der Umsetzung von US3 fest.

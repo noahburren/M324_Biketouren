@@ -1,6 +1,6 @@
 # M324_Biketouren
 
-Web-APIs für Bikes und Biketouren im Modul M324. Den Umfang und die Akzeptanzkriterien findet ihr im [Backlog](Dokumentation/Backlog.md).
+Biketouren ist ein Backend-Projekt im Modul M324. Im MVP lassen sich Bikes erfassen und auslesen sowie Touren erfassen. Frontend, Authentifizierung und Benutzerverwaltung liegen ausserhalb des MVP. [Backlog und Akzeptanzkriterien](Dokumentation/Backlog.md)
 
 ## Team
 
@@ -12,9 +12,9 @@ Web-APIs für Bikes und Biketouren im Modul M324. Den Umfang und die Akzeptanzkr
 
 ## Projektstatus
 
-- **Stack** · Java 21, Spring Boot und PostgreSQL 17. [Technologieentscheid](Dokumentation/Technologie.md#technologieentscheid)
-- **CI und Abnahme** · GitHub Actions, GHCR und Docker Compose auf dem Demo-Rechner. [Technologieentscheid](Dokumentation/Technologie.md#technologieentscheid)
-- **Umsetzung** · Zwei getrennte Services mit eigener Datenbank. Gemeinsame Abnahme am Demo-Rechner. [Setup (#11)](https://github.com/noahburren/M324_Biketouren/issues/11) · [Deployment (#16)](https://github.com/noahburren/M324_Biketouren/issues/16)
+- **Architektur** · Zwei unabhängig buildbare, testbare und deploybare Services mit je eigener Datenbank unter PostgreSQL 17. Beide nutzen Java 21, Spring Boot und Maven. [Technologieentscheid](Dokumentation/Technologie.md#technologieentscheid)
+- **Umsetzungsstand** · Der Branch enthält bisher die Dokumentation. Service-Setup, API und CI/CD sind geplant. [Service-Setup und technische Prüfungen](Code/README.md)
+- **CI und Abnahme** · GitHub Actions soll beide Services getrennt prüfen. Für die lokale Abnahme auf dem Demo-Rechner sind versionierte Release-Images aus der GitHub Container Registry (GHCR) und Docker Compose vorgesehen. [CI (#15)](https://github.com/noahburren/M324_Biketouren/issues/15) · [CD und lokale Abnahme (#16)](https://github.com/noahburren/M324_Biketouren/issues/16)
 
 ## Einstieg
 
@@ -23,7 +23,7 @@ Web-APIs für Bikes und Biketouren im Modul M324. Den Umfang und die Akzeptanzkr
 - [Theorie](Theorie/README.md)
 - [Arbeitsprozesse und Rotation](Dokumentation/Arbeitsprozesse.md)
 - [GitHub-Issues](https://github.com/noahburren/M324_Biketouren/issues)
-- [Bisher verlinktes GitLab-Board](https://gitlab.com/noahburren/M324_Biketouren/-/boards#/) · Aktuellen Kanban-Link in [#3](https://github.com/noahburren/M324_Biketouren/issues/3) klären.
+- [GitHub Project · Kanban-Board](https://github.com/users/noahburren/projects/4/views/1)
 
 ## Gemeinsames Zeitlogging
 

@@ -4,10 +4,10 @@
 
 | Thema | Wo nachschlagen? |
 |---|---|
-| Projektziel und User Stories | [Backlog](Backlog.md) mit den GitHub-Issues und Akzeptanzkriterien |
+| Backend-MVP und technische Aufgaben | [Backlog](Backlog.md) mit den GitHub-Issues, Akzeptanzkriterien und Abhängigkeiten |
 | P1 · Technologie und Infrastruktur | [Technologieentscheid und Variantenvergleich](Technologie.md) |
 | Zusammenarbeit | [Kanban, Definition of Ready und Definition of Done](Arbeitsprozesse.md) |
 | D2 · Git und Releases | [Branching-Strategie und Semantic Versioning](Branching-Strategie-und-Semantic-Versioning.md) |
-| Umsetzung · P2 | [Service-Setup](../Code/README.md) |
+| Umsetzung und Abnahme | [Service-Setup, CI und lokale Abnahme](../Code/README.md) |
 | T3 · Theorie und KI-Einsatz | [T3-Beitrag](../Theorie/T3_Continous-integration.md) · [T3-KI-Nachweis](KI-Nachweis.md#t3--continuous-integration) |
 | Weitere KI-Nachweise | [KI-Nachweis](KI-Nachweis.md) |

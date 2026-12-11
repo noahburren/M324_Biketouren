@@ -37,13 +37,9 @@ flowchart LR
 
 ### Bezug zu P3
 
-Für unser Biketouren-Projekt bietet sich GitHub Actions an, da wir GitHub bereits für unsere Versionsverwaltung und Zusammenarbeit verwenden.
+Für Biketouren ist GitHub Actions vorgesehen. Bei Pull Requests sollen Build- und Testjobs für beide Services unabhängig laufen. [CI (#15)](https://github.com/noahburren/M324_Biketouren/issues/15)
 
-Die Pipeline soll bei Pull Requests automatisch gestartet werden und überprüfen, ob die Anwendung erfolgreich gebaut werden kann und die automatisierten Tests bestehen.
-
-Ein möglicher Unit-Test wäre die Überprüfung eines Distanzfilters für Biketouren. Wird beispielsweise eine maximale Distanz von 20 km angegeben, muss eine Tour mit genau 20 km weiterhin angezeigt werden.
-
-Für den Nachweis in P3 könnten wir absichtlich einen Fehler in dieser Filterlogik einbauen und überprüfen, ob die Pipeline diesen erkennt. Nach der Korrektur sollte der Test wieder erfolgreich sein. Dadurch können wir zeigen, dass unsere CI-Pipeline Fehler automatisch erkennt.
+Ein möglicher Unit-Test für US3 prüft, dass die Endzeit nach der Startzeit liegt. Sind beide Zeiten gleich, muss die Validierung die Eingabe ablehnen. Für den CI-Nachweis könnte das Team prüfen, ob ein Fehler in dieser Regel den Test fehlschlagen lässt und ob er nach der Korrektur wieder besteht. [US3 (#14)](https://github.com/noahburren/M324_Biketouren/issues/14)
 
 ### Quellen
 
@@ -90,7 +86,7 @@ Der zusätzliche Aufwand für die Einrichtung und Wartung lohnt sich insbesonder
 
 Da wir unser Biketouren-Projekt im Team entwickeln, können mehrere Personen gleichzeitig Änderungen am Code vornehmen. Durch Continuous Integration können wir überprüfen, ob diese Änderungen weiterhin mit dem bestehenden Code funktionieren.
 
-Für unser Projekt ist es sinnvoll, zunächst eine einfache Pipeline mit einem automatisierten Build und Unit-Tests einzurichten. Diese kann später durch weitere Prüfungen erweitert werden.
+Die Pipeline kann parallel zur API-Entwicklung eingerichtet werden, sobald das Service-Setup steht. Vorgesehen sind automatisierte Builds, Unit-Tests und Integrationstests je Service. [Reihenfolge und Abhängigkeiten](../Dokumentation/Backlog.md#reihenfolge-und-abhängigkeiten)
 
 Dabei sollten wir darauf achten, dass die Pipeline zuverlässig funktioniert und nicht unnötig lange dauert. Schlägt eine Pipeline fehl, sollte die Ursache untersucht und behoben werden, bevor die betroffenen Änderungen in den Hauptbranch übernommen werden.
 
@@ -137,7 +133,7 @@ Dabei sollten wir darauf achten, dass die Pipeline zuverlässig funktioniert und
   **Wie beeinflussen unterschiedliche Strategien die Code-Organisation und den Arbeitsfluss in Teams?**
 - Long-living Branches wie GitFlow organisieren den Code nach Release-Stand und trennen Entwicklung, Release und Hotfix. Das Team arbeitet dann oft in grossen, seltenen Merges. Trunk-based Development hält alle Änderungen auf einem gemeinsamen Branch. Das fördert kleine, häufige Integrationen, verlangt aber enge Abstimmung und Feature Flags. GitHub Flow liegt dazwischen: kurzlebige Feature-Branches werden per Pull Request geprüft und in `main` gemergt.
 
-Für unser Biketouren-Projekt haben wir uns gemeinsam für eine vereinfachte Variante von GitHub Flow entschieden. Begründung und Regeln stehen in [D2 – Branching-Strategie und Semantic Versioning](../Dokumentation/Branching-Strategie-und-Semantic-Versioning.md#11-wahl-der-strategie).
+Für unser Biketouren-Projekt haben wir uns gemeinsam für eine vereinfachte Variante von GitHub Flow entschieden. Begründung und Regeln stehen in [D2 – Branching-Strategie und Semantic Versioning](../Dokumentation/Branching-Strategie-und-Semantic-Versioning.md#branches-und-merge).
 
 **Welche Branching-Strategien werden häufig verwendet, und worin unterscheiden sie sich?**
 
@@ -158,8 +154,8 @@ Durch die Verknüpfung von Codeänderungen mit User Stories wird nachvollziehbar
 
 Die Verknüpfung erfolgt beispielsweise über die Issue-ID:
 
-- Branch: `12-login-endpoint`
-- Commit: `feat: implement login #12`
+- Branch: `feature/12-create-bike`
+- Commit: `feat: add bike creation #12`
 - Pull Request: `Closes #12`
 
 ```mermaid
@@ -170,7 +166,7 @@ flowchart LR
     D --> E[CI und Merge]
 ```
 
-**Bezug zu P3:** Wir könnten Issue-IDs und Conventional Commits verwenden, um Änderungen eindeutig zuzuordnen.
+**Bezug zu P3.** Das Beispiel zu US1 zeigt, wie Branch, Commit und Pull Request auf dasselbe Issue verweisen. [D2-Beispiel](../Dokumentation/Branching-Strategie-und-Semantic-Versioning.md#beispiel-mit-us1)
 
 ### Quellen
 
@@ -206,7 +202,7 @@ Das Diagramm zeigt einen Merge Commit, bei dem beide Entwicklungsverläufe erhal
 
 Rebase ist keine direkte Merge-Operation, sondern dient häufig zur Vorbereitung eines Fast-Forward Merges.
 
-**Bezug zu P3:** Squash Merge wäre sinnvoll, um jede User Story durch einen Commit abzubilden. Vor dem Merge sollte die CI-Pipeline erfolgreich abgeschlossen sein.
+**Bezug zu P3.** Das Projekt verwendet in der Regel Squash Merge. Sobald CI eingerichtet ist, müssen die erforderlichen Checks vor dem Merge erfolgreich sein. [D2](../Dokumentation/Branching-Strategie-und-Semantic-Versioning.md#branches-und-merge)
 
 ### Quellen
 

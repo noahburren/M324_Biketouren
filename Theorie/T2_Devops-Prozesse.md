@@ -17,7 +17,7 @@ Der **Software Development Life Cycle (SDLC)** ist ein strukturierter Prozess, d
 ## Wie wird der SDLC im Projekt angewendet und gesteuert?
 
 - **Vorgehensmodell:** Beim Wasserfall bzw. V-Modell werden die Phasen nacheinander durchlaufen. Bei agilen Modellen (z. B. Scrum) werden alle Phasen in jedem Sprint durchlaufen.
-- **Steuerung:** Über Rollen (PO, Scrum Master, Team), Backlog, Meilensteine, Reviews und Retrospektiven, Tools (GitLab Issues, Git) und Kennzahlen (z. B. Burndown).
+- **Steuerung:** Über Rollen (PO, Scrum Master, Team), Backlog, Meilensteine, Reviews und Retrospektiven, Tools (z. B. GitHub-Issues und Git) und Kennzahlen (z. B. Burndown).
 
 ---
 
@@ -121,19 +121,16 @@ Das MVP ist der Startpunkt der DevOps-Schleife: Statt alles im Voraus zu planen,
 
 # Vertiefung: Transfer auf unser Projekt «Biketouren»
 
-Unser Projekt befindet sich noch am Anfang, der genaue Funktionsumfang ist noch nicht definiert. Wir planen deshalb, nach folgendem Vorgehen zu arbeiten:
+**SDLC.** Das Team erfasst Anforderungen als GitHub-Issues, bespricht die Umsetzung, implementiert und testet Änderungen und holt vor dem Merge ein Review ein. [Arbeitsprozesse](../Dokumentation/Arbeitsprozesse.md)
 
-**SDLC:** Wir arbeiten agil in Sprints. In jedem Sprint durchlaufen wir die SDLC-Phasen im Kleinen: Anforderungen als GitLab-Issues erfassen → Design besprechen → implementieren → testen → mergen → Feedback in der Retrospektive.
+**DevOps im Projekt**
 
-**DevOps:**
-- **Plan:** GitLab Issues und Board als Backlog
-- **Code:** Git-Repository auf GitLab, Feature-Branches, Merge Requests mit Code-Review
-- **Build/Test/Deploy:** Aufbau einer GitLab CI/CD-Pipeline, die bei jedem Push automatisch baut und testet
-- **Monitor/Feedback:** Rückmeldungen aus Reviews und von der Lehrperson fliessen als neue Issues ins Backlog
+- **Plan** · GitHub-Issues und GitHub Project für Backlog und Kanban.
+- **Code** · Kurzlebige Branches und Pull Requests mit Review im GitHub-Repository.
+- **Build, Tests und Bereitstellung** · GitHub Actions soll beide Services prüfen. Für die lokale Abnahme startet das Team die versionierten Release-Images aus GHCR mit Docker Compose.
+- **Feedback** · Rückmeldungen aus Reviews und von der Lehrperson fliessen ins Backlog ein.
 
-**MVP:** Als ersten Schritt definieren wir ein MVP mit den wichtigsten Kernfunktionen rund um Biketouren. Weitere Funktionen nehmen wir ins Backlog auf und setzen sie erst in späteren Iterationen um.
-
-**Erkenntnis:** Gerade weil unsere Anforderungen noch unklar sind, passt ein agiles Vorgehen mit MVP besser als ein Wasserfall. Wir bekommen früh Feedback und können die Anforderungen schrittweise schärfen, statt alles im Voraus festzulegen.
+**MVP.** Die drei Backend-Funktionen sind Bike erfassen, alle Bikes auslesen und Tour erfassen. Das Team kann für jede Funktion gezielt Rückmeldungen einholen und offene Fragen schrittweise klären. [Backlog](../Dokumentation/Backlog.md)
 
 ---
 

@@ -46,7 +46,7 @@ flowchart LR
 - Start bei `0.1.0`. Bis zum ersten stabilen Release `1.0.0` können sich Schnittstellen ändern.
 - Bei **MAJOR** gehen MINOR und PATCH auf null, bei **MINOR** geht PATCH auf null.
 - Reine Doku-Änderungen brauchen keinen neuen Release. Bei technischen Änderungen zählt die Auswirkung auf die Anwendung. Mehrere PRs können in einem Release zusammenkommen.
-- Releases markieren den geprüften Stand auf `main` mit einem Git-Tag. GitHub Releases können die Änderungen zum Tag zusammenfassen.
+- Releases markieren den geprüften Stand auf `main` mit einem Git-Tag. GitHub Releases können die Änderungen zum Tag zusammenfassen. Zu jedem Release sind zwei versionierte Images in GHCR vorgesehen. Docker Compose verwendet für die lokale Abnahme die geprüften Release-Tags.
 
 Beispiel für den ersten Release, sobald der Stand geprüft ist.
 
@@ -59,8 +59,8 @@ git push origin v0.1.0
 
 ## Nächste Schritte
 
-- [CI (#15)](https://github.com/noahburren/M324_Biketouren/issues/15) automatisiert Builds und Tests bei Pull Requests.
-- [CD (#16)](https://github.com/noahburren/M324_Biketouren/issues/16) ergänzt die automatisierte Bereitstellung.
+- [CI (#15)](https://github.com/noahburren/M324_Biketouren/issues/15) automatisiert Builds und Tests für beide Services bei Pull Requests.
+- [CD und lokale Abnahme (#16)](https://github.com/noahburren/M324_Biketouren/issues/16) liefert die Release-Images für die Abnahme auf dem Demo-Rechner.
 - Zum Projektabschluss prüft das Team die Strategie und hält Änderungsbedarf hier fest.
 
 ## Quellen

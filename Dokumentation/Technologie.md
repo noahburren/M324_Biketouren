@@ -4,29 +4,29 @@
 
 ## Technologieentscheid
 
-**Vorgabe für die Umsetzung** · Java 21 mit Spring Boot, Maven und PostgreSQL 17. GitHub Actions baut und testet beide Services getrennt. GitHub Container Registry (GHCR) speichert die Release-Images. Für die gemeinsame Abnahme startet das Team beide Services mit Docker Compose auf einem Demo-Rechner.
+**Vorgabe für die Umsetzung** · Java 21 mit Spring Boot, Maven und PostgreSQL 17. Bike-Service und Tour-Service sind unabhängig buildbar, testbar und deploybar.
 
 | Bereich | Wahl | Begründung |
 |---|---|---|
 | Web-APIs | Java 21, Spring Boot | Baut auf dem P1-Vorschlag auf. Einheitliches Setup und gleicher Build-Befehl für beide Services. [P1 (#18)](https://github.com/noahburren/M324_Biketouren/pull/18) |
 | Build und Tests | Maven, JUnit, Spring Boot Test | `mvn verify` lokal und in CI. Unit-Tests via Surefire, Integrationstests via Failsafe. |
-| Datenhaltung | PostgreSQL 17, eigene DB und eigener DB-Benutzer je Service | Pflichtfelder per `NOT NULL`, Rahmennummer per `UNIQUE` absichern. [PostgreSQL Constraints](https://www.postgresql.org/docs/17/ddl-constraints.html) |
-| Git und CI | GitHub und GitHub Actions | Pull Requests und Pflichtchecks im bestehenden Repository. Ein Build- und Testjob pro Service. [CI (#15)](https://github.com/noahburren/M324_Biketouren/issues/15) |
-| Release | GitHub Container Registry (GHCR) | Zwei versionierte Images pro Release. Die Demo nutzt den geprüften Release-Tag. |
-| Betrieb | Docker Compose auf einem vorhandenen Teamrechner | Gemeinsame Abnahme mit der Lehrperson am Demo-Rechner über `localhost`. Kein separater Hosting-Anbieter und keine VM-Kosten. [Deployment (#16)](https://github.com/noahburren/M324_Biketouren/issues/16) |
+| Datenhaltung | PostgreSQL 17, je Service eine eigene Datenbank, ein eigener Datenbankbenutzer und ein eigenes persistentes Volume | Pflichtfelder per `NOT NULL`, Rahmennummer per `UNIQUE` absichern. [PostgreSQL Constraints](https://www.postgresql.org/docs/17/ddl-constraints.html) |
+| Git und CI | GitHub und GitHub Actions | Pull Requests und Pflichtchecks im bestehenden Repository. Je Service ein eigener Buildjob und ein eigener Testjob. [CI (#15)](https://github.com/noahburren/M324_Biketouren/issues/15) |
+| Release | GitHub Container Registry (GHCR) | Zwei versionierte Images pro Release. Docker Compose nutzt für die Abnahme die geprüften Release-Tags. |
+| Betrieb | Docker Compose auf einem vorhandenen Teamrechner | Gemeinsame lokale Abnahme mit der Lehrperson am Demo-Rechner über `localhost`. Externes Hosting und kostenpflichtige VMs sind nicht vorgesehen. [CD und lokale Abnahme (#16)](https://github.com/noahburren/M324_Biketouren/issues/16) |
 
 ## Aufbau
 
 ```mermaid
 flowchart LR
-    A[API-Client] --> B[Bike-Service]
-    A --> T[Tour-Service]
-    B --> D1[(Bike-DB)]
-    T --> D2[(Tour-DB)]
-    T -->|GET /bikes| B
+    A["API-Client auf dem Demo-Rechner"] -->|"localhost:8081"| B["Bike-Service"]
+    A -->|"localhost:8082"| T["Tour-Service"]
+    B --> D1[("Bike-Datenbank")]
+    T --> D2[("Tour-Datenbank")]
+    T -->|"HTTP GET /bikes"| B
 ```
 
-[Service-Setup · P2](../Code/README.md)
+Der Tour-Service prüft die Bike-ID über die Bike-API im Compose-Netz. Jeder Service greift ausschliesslich auf seine eigene Datenbank zu. [Service-Setup · P2](../Code/README.md)
 
 ## Variantenvergleich
 
