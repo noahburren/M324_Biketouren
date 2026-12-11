@@ -16,20 +16,7 @@ Beide Services verwenden Java 21, Spring Boot und Maven. Jeder Service lässt si
 | Docker Compose | DB-Zugänge und Bike-API-URL per Umgebungsvariablen konfigurierbar. Der Tour-Service verwendet im Compose-Netz den Servicenamen und den internen Port des Bike-Service für `GET /bikes`. Jeder Service greift ausschliesslich auf seine eigene Datenbank zu. |
 | Zugangsdaten | Secrets ausserhalb von Git halten und über die Laufzeitkonfiguration bereitstellen. |
 
-Mit dem Setup sind die benötigten Einstellungen und die Schritte für den unabhängigen lokalen Start je Service zu dokumentieren.
-
-### Bike-Service lokal starten
-
-Mit JDK 21 in `Code/bike-service/` zuerst den Build samt Kontexttest ausführen und dann den Service starten. [Bike-Service initialisieren (#35)](https://github.com/noahburren/M324_Biketouren/issues/35)
-
-```powershell
-.\mvnw.cmd verify
-.\mvnw.cmd spring-boot:run '-Dspring-boot.run.profiles=setup'
-```
-
-In einer Unix-Shell wird `./mvnw` verwendet. Der vorhandene Actuator-Health-Check unter `http://localhost:8081/actuator/health` meldet nach dem Start `UP`.
-
-Das Profil `setup` schliesst die DataSource-Autokonfiguration für den lokalen Start ohne PostgreSQL aus. Der vorhandene Kontexttest aktiviert dasselbe Profil. Für den regulären Betrieb `setup` weglassen und die PostgreSQL-Verbindung konfigurieren.
+Den lokalen Start je Service beschreiben die READMEs der Services: [Bike-Service](bike-service/README.md) · [Tour-Service](tour-service/README.md).
 
 **KI-Nachweis zu #35.** Ausgangspunkt war das bereits erstellte Spring-Boot-Projekt. Die Vorgabe war ein unabhängiger Start ohne PostgreSQL mit weiterhin aktiver DataSource-Autokonfiguration im regulären Betrieb. Codex hat dafür das Setup-Profil, Port 8081, die Profilwahl im Kontexttest und die Behandlung des Maven-Cache-Verzeichnisses im Windows-Wrapper umgesetzt. Codex hat die Änderungen mit `mvnw.cmd verify`, einem Aufruf des Health-Checks und einem Gegencheck ohne Profil validiert. Die Prüfung und Übernahme durch den Auftraggeber stehen aus.
 
