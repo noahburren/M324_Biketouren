@@ -2,7 +2,7 @@
 
 [Projektübersicht](../README.md) · [API und Akzeptanzfälle](../Dokumentation/Backlog.md#api-und-akzeptanzfälle)
 
-**Umsetzungsstand** · Dieser Branch enthält in `Code/` die technische Dokumentation. Die Service-Projekte, Tests sowie CI und CD sind geplant. [Technologieentscheid](../Dokumentation/Technologie.md#technologieentscheid)
+**Umsetzungsstand** · Der Bike-Service ist initialisiert und lokal startbar. [Technologieentscheid](../Dokumentation/Technologie.md#technologieentscheid)
 
 ## Setup · P2
 
@@ -17,6 +17,21 @@ Beide Services verwenden Java 21, Spring Boot und Maven. Jeder Service lässt si
 | Zugangsdaten | Secrets ausserhalb von Git halten und über die Laufzeitkonfiguration bereitstellen. |
 
 Mit dem Setup sind die benötigten Einstellungen und die Schritte für den unabhängigen lokalen Start je Service zu dokumentieren.
+
+### Bike-Service lokal starten
+
+Mit JDK 21 in `Code/bike-service/` zuerst den Build samt Kontexttest ausführen und dann den Service starten. [Bike-Service initialisieren (#35)](https://github.com/noahburren/M324_Biketouren/issues/35)
+
+```powershell
+.\mvnw.cmd verify
+.\mvnw.cmd spring-boot:run '-Dspring-boot.run.profiles=setup'
+```
+
+In einer Unix-Shell wird `./mvnw` verwendet. Der vorhandene Actuator-Health-Check unter `http://localhost:8081/actuator/health` meldet nach dem Start `UP`.
+
+Das Profil `setup` schliesst die DataSource-Autokonfiguration für den lokalen Start ohne PostgreSQL aus. Der vorhandene Kontexttest aktiviert dasselbe Profil. Für den regulären Betrieb `setup` weglassen und die PostgreSQL-Verbindung konfigurieren.
+
+**KI-Nachweis zu #35.** Ausgangspunkt war das bereits erstellte Spring-Boot-Projekt. Die Vorgabe war ein unabhängiger Start ohne PostgreSQL mit weiterhin aktiver DataSource-Autokonfiguration im regulären Betrieb. Codex hat dafür das Setup-Profil, Port 8081, die Profilwahl im Kontexttest und die Behandlung des Maven-Cache-Verzeichnisses im Windows-Wrapper umgesetzt. Codex hat die Änderungen mit `mvnw.cmd verify`, einem Aufruf des Health-Checks und einem Gegencheck ohne Profil validiert. Die Prüfung und Übernahme durch den Auftraggeber stehen aus.
 
 ## Build und Tests · CI
 
