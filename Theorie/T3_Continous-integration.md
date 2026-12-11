@@ -137,10 +137,12 @@ Für unser Biketouren-Projekt haben wir uns gemeinsam für eine vereinfachte Var
 
 **Welche Branching-Strategien werden häufig verwendet, und worin unterscheiden sie sich?**
 
-- Trunk-Based Development (TBD): Alle Entwickler integrieren kleine Änderungen mindestens täglich direkt in einen einzigen Haupt-Branch (trunk oder main) oder über extrem kurzlebige Branches (wenige Stunden); unfertige Features werden per Feature Flags verborgen gehalten – ideal für High-Speed-CI/CD und mehrfache tägliche Deployments.
-- GitHub Flow: Nutzt einen dauerhaften main-Branch (immer deploybar) sowie kurzlebige Feature-Branches, die per Pull Request geprüft und direkt in main gemergt werden – ideal für Web-Apps und kontinuierliche Bereitstellung ohne mehrere Parallelversionen.
-- GitFlow: Verwendet mehrere dauerhafte und temporäre Branches (main, develop, feature/_, release/_, hotfix/\*) – geeignet für Produkte mit festen Release-Zyklen und mehreren gleichzeitig gepflegten Versionen, aber zu schwerfällig für kontinuierliches Deployment.
-- GitLab Flow: Erweitert GitHub Flow um zusätzliche Environment-Branches (z. B. staging, production) oder Release-Branches, um Code schrittweise über verschiedene Test- und Live-Umgebungen freizugeben.
+| Strategie | Beschreibung | Branching-Ablauf |
+|---|---|---|
+| Trunk-Based Development (TBD) | Alle Entwickler integrieren kleine Änderungen mindestens täglich direkt in einen einzigen Haupt-Branch (trunk oder main) oder über extrem kurzlebige Branches (wenige Stunden); unfertige Features werden per Feature Flags verborgen gehalten – ideal für High-Speed-CI/CD und mehrfache tägliche Deployments. | `main` ← kurzer Branch (wenige Stunden) oder direkt → Deploy. Unfertige Features hinter einem Feature Flag. |
+| GitHub Flow | Nutzt einen dauerhaften main-Branch (immer deploybar) sowie kurzlebige Feature-Branches, die per Pull Request geprüft und direkt in main gemergt werden – ideal für Web-Apps und kontinuierliche Bereitstellung ohne mehrere Parallelversionen. | `main` → `feature/x` → Pull Request + Review → Merge in `main` → Deploy |
+| GitFlow | Verwendet mehrere dauerhafte und temporäre Branches (main, develop, feature/_, release/_, hotfix/\*) – geeignet für Produkte mit festen Release-Zyklen und mehreren gleichzeitig gepflegten Versionen, aber zu schwerfällig für kontinuierliches Deployment. | `develop` → `feature/x` → `develop` → `release/1.0` → `main` (Tag `v1.0`); Hotfix: `main` → `hotfix/x` → `main` und `develop` |
+| GitLab Flow | Erweitert GitHub Flow um zusätzliche Environment-Branches (z. B. staging, production) oder Release-Branches, um Code schrittweise über verschiedene Test- und Live-Umgebungen freizugeben. | `main` → `feature/x` → Merge in `main` → `staging` → `production` |
 
 ### Quellen
 
