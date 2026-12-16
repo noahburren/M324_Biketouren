@@ -18,6 +18,17 @@ $env:JAVA_HOME = "C:\Program Files\Microsoft\jdk-21.0.13.103-hotspot"
 
 ## Start
 
-```bash
-./mvnw spring-boot:run
+Ohne PostgreSQL mit dem Profil `setup`:
+
+```powershell
+.\mvnw.cmd spring-boot:run '-Dspring-boot.run.profiles=setup'
 ```
+
+Mit PostgreSQL das Passwort und bei Bedarf weitere Werte aus [`Code/.env.example`](../.env.example) setzen:
+
+```powershell
+$env:TOUR_DB_PASSWORD = "<eigenes Passwort>"
+.\mvnw.cmd spring-boot:run
+```
+
+Health-Check: `http://localhost:8082/actuator/health`
