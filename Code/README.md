@@ -51,7 +51,7 @@ $env:BIKE_DB_PASSWORD = "<eigenes Passwort>"
 .\mvnw.cmd spring-boot:run
 ```
 
-Beide Services haben JPA und den PostgreSQL-Treiber. Ohne Datenbank starten sie mit dem Profil `setup`, das die DataSource-Autokonfiguration ausschaltet. Die Kontext-Tests nutzen dieses Profil, damit `mvn verify` keine Datenbank braucht.
+Beide Services haben JPA und den PostgreSQL-Treiber. Ohne PostgreSQL starten sie mit dem Profil `setup`. Im Tour-Service schaltet es die DataSource-Autokonfiguration aus. Im Bike-Service verwendet es seit US1 eine In-Memory-H2 mit demselben Flyway-Schema, damit `POST /bikes` auch ohne Docker funktioniert. Die Tests nutzen dieses Profil, damit `mvn test` keine Datenbank braucht. Die PostgreSQL-Integrationstests des Bike-Service laufen mit Docker in `mvn verify`.
 
 ### Service-Kommunikation
 
