@@ -32,8 +32,8 @@ USER app
 EXPOSE 8081
 
 # Datenbank-Zugang kommt zur Laufzeit per Umgebungsvariablen (z.B. aus Docker Compose):
-#   SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME, SPRING_DATASOURCE_PASSWORD
-# Ohne Datenbank startet der Service mit SPRING_PROFILES_ACTIVE=setup.
+#   BIKE_DB_HOST, BIKE_DB_PORT, BIKE_DB_NAME, BIKE_DB_USER, BIKE_DB_PASSWORD (siehe Code/.env.example)
+# Ohne PostgreSQL startet der Service mit SPRING_PROFILES_ACTIVE=setup (In-Memory-H2).
 ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75"
 
 HEALTHCHECK --interval=15s --timeout=3s --start-period=40s --retries=3 \
