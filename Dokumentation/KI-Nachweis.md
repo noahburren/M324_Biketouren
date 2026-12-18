@@ -86,3 +86,9 @@
 - **KI-Ausgabe und Anpassungen im Entwurf.** Codex hat die Akzeptanzkriterien aus den Issues in den Backlog übertragen, die Reihenfolge für CI und CD ergänzt, den geplanten vom vorhandenen Stand abgegrenzt und veraltete Projektbeispiele in der Theorie auf den MVP bezogen.
 - **Validierung durch Codex.** Die Angaben wurden mit den GitHub-Issues und den Dateien im Branch abgeglichen. Der lokale Check umfasste den Markdown-Diff, interne Links und Überschriftenanker sowie die Zuordnung der Issue-Links. Der Zugriff auf das GitHub Project liess sich dabei nicht prüfen. Service-Builds, Tests, CI/CD und die lokale Abnahme wurden in dieser Überarbeitung nicht ausgeführt.
 - **Vorgaben und ausstehender Teamentscheid.** Der Auftraggeber hat den Projektumfang, den Technologiestack und die lokale Abnahme vorgegeben. Das Team prüft den Entwurf, den Zugriff auf das Kanban-Board und dessen Statusspalten. Die offenen API-Details legt das Team vor der Umsetzung von US3 fest.
+
+## US2 · Alle Bikes auslesen (#13, #41–#43)
+
+- **Tool und Zweck.** Claude Code hat `GET /bikes` und den Testnachweis erstellt.
+- **Validierung.** `mvn verify` mit Docker: 50 Tests bestanden, davon 21 neue für US2. Den Lasttest mit 10'000 Bikes dreimal ausgeführt (205, 261 und 235 ms). Manuell mit `curl` gegen PostgreSQL 17 geprüft: leere Liste, Liste nach zwei `POST`, `500` bei gestoppter Datenbank. Details im [Testnachweis](Testnachweis.md).
+- **Eigener Entscheid.** Ich habe entschieden, mit US2 zu warten, bis US1 gemergt ist, und dann auf dessen Klassen aufzubauen statt eigene zu verwenden. Den Code habe ich vor dem Push selbst geprüft. Die Tests hab ich überarbeitet und am ende von Ki testen lassen auf.

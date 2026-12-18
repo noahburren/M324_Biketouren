@@ -35,11 +35,7 @@ $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
    if (-not $env:BIKE_DB_PASSWORD) { throw 'BIKE_DB_PASSWORD fehlt in Code/.env.' }
    ```
 
-<<<<<<< HEAD
-Verwende das Profil `setup`, wenn du den Service ohne Docker starten und ausprobieren möchtest. Dieses Profil verwendet statt PostgreSQL eine In-Memory-Datenbank (H2 im PostgreSQL-Modus). Flyway legt darin dasselbe Schema an. Erfasste Bikes gehen beim Beenden verloren. Datenbankzugangsdaten und Docker sind dafür nicht nötig.
-=======
 2. **PostgreSQL starten.** Wenn der Container `bike-db` bereits existiert, verwende `docker start bike-db`. Andernfalls erstelle ihn mit dem folgenden Befehl. Docker verwendet das vorhandene Volume `bike-db-data` oder legt es beim ersten Start an.
->>>>>>> origin/main
 
    ```powershell
    $env:POSTGRES_PASSWORD = $env:BIKE_DB_PASSWORD
@@ -56,15 +52,9 @@ Verwende das Profil `setup`, wenn du den Service ohne Docker starten und ausprob
 
 3. **Bike-Service starten.** Führe im selben PowerShell-Fenster den regulären Startbefehl aus.
 
-<<<<<<< HEAD
-Health-Check: `http://localhost:8081/actuator/health`
-
-## Option B: Mit PostgreSQL starten
-=======
    ```powershell
    .\mvnw.cmd spring-boot:run
    ```
->>>>>>> origin/main
 
    Mit installiertem Maven kannst du auch `mvn spring-boot:run` verwenden. Der Dienst verbindet sich lokal mit `bike_db` als `bike_user` auf dem in Schritt 1 gesetzten Port. Weitere Umgebungsvariablen stehen in [`Code/.env.example`](../.env.example).
 
@@ -78,9 +68,16 @@ Invoke-RestMethod http://localhost:8081/actuator/health
 
 Beende den Dienst mit `Ctrl+C`. PostgreSQL läuft dabei weiter. Du kannst den Container mit `docker stop bike-db` anhalten und später mit `docker start bike-db` wieder starten.
 
+## Ohne Docker ausprobieren
+
+Verwende das Profil `setup`, wenn du den Service ohne Docker starten und ausprobieren möchtest. Dieses Profil verwendet statt PostgreSQL eine In-Memory-Datenbank (H2 im PostgreSQL-Modus). Flyway legt darin dasselbe Schema an. Erfasste Bikes gehen beim Beenden verloren. Datenbankzugangsdaten und Docker sind dafür nicht nötig.
+
+```powershell
+.\mvnw.cmd spring-boot:run '-Dspring-boot.run.profiles=setup'
+```
+
 ## API · US1 Bike erfassen
 
-<<<<<<< HEAD
 `POST /bikes` erfasst ein Bike. ID und Erstellungsdatum erzeugt der Server, Werte dafür im Request werden ignoriert. Leerzeichen am Anfang und Ende von `type` und `frameNumber` werden entfernt.
 
 | Feld | Typ | Regel |
@@ -115,16 +112,41 @@ Fehler haben immer dasselbe Format. `fieldErrors` nennt Feld und Grund:
 
 Das Schema steht als Flyway-Migration in [`V1__create_bike.sql`](src/main/resources/db/migration/V1__create_bike.sql). Die Datenbank sichert die Pflichtfelder mit `NOT NULL`, die Rahmennummer mit `UNIQUE` und die Radhöhe mit `CHECK (wheel_size > 0)` ab.
 
+## API · US2 Alle Bikes auslesen
+
+`GET /bikes` liefert alle gespeicherten Bikes als JSON-Array, aufsteigend nach `id` sortiert. Jedes Bike hat dasselbe Format wie die Antwort von `POST /bikes`.
+
+```powershell
+Invoke-RestMethod http://localhost:8081/bikes
+```
+
+Antwort `200`:
+
+```json
+[{"id": 1, "type": "Mountainbike", "frameNumber": "WTU123", "wheelSize": 29.00, "createdAt": "2026-12-18T10:17:54.401208Z"},
+ {"id": 2, "type": "Rennrad", "frameNumber": "RR-1", "wheelSize": 27.50, "createdAt": "2026-12-18T10:17:54.442047Z"}]
+```
+
+| Fall | Status |
+|---|---|
+| Keine Bikes gespeichert | `200` mit `[]` |
+| Bikes vorhanden | `200` mit allen Bikes |
+| Datenbank nicht erreichbar | `500` im gleichen Fehlerformat, ohne interne Details (SQL, Host) |
+
+```json
+{"status": 500, "error": "Internal Server Error",
+ "message": "Interner Serverfehler: Die Daten konnten nicht geladen werden", "fieldErrors": []}
+```
+
 ## Build und Tests
-=======
-Für die Tests brauchst du keine laufende Datenbank.
->>>>>>> origin/main
 
 ```powershell
 .\mvnw.cmd verify
 ```
 
-- **Surefire** (`BikeApiTests`, `BikeServiceApplicationTests`) läuft gegen die In-Memory-Datenbank und braucht weder PostgreSQL noch Docker.
-- **Failsafe** (`BikeApiPostgresIT`) führt dieselben Testfälle mit Testcontainers gegen PostgreSQL 17 aus. Dafür muss Docker Desktop laufen. Ohne Docker wird dieser Test übersprungen und nicht als Fehler gezählt.
+- **Surefire** (`BikeApiTests`, `BikeListTests`, `BikeServiceTest`, `BikeControllerTest`, `BikeServiceApplicationTests`) läuft gegen die In-Memory-Datenbank oder mit Mocks und braucht weder PostgreSQL noch Docker.
+- **Failsafe** (`BikeApiPostgresIT`, `BikeListPostgresIT`, Lasttest `BikeListLoadIT`) führt dieselben Testfälle mit Testcontainers gegen PostgreSQL 17 aus. Dafür muss Docker Desktop laufen. Ohne Docker werden diese Tests übersprungen und nicht als Fehler gezählt.
 
 Die Testfälle stehen in [`AbstractBikeApiTest`](src/test/java/ch/tbz/bikeservice/bike/AbstractBikeApiTest.java): Erfolg, jedes fehlende Pflichtfeld, leerer Text, Radhöhe `0`, `-1` und `-0.5`, ungültiges JSON, doppelte Rahmennummer sowie die DB-Constraints direkt per SQL. Nach jedem Fehlerfall prüfen sie, dass nichts gespeichert wurde.
+
+Die Tests für `GET /bikes` und die Ergebnisse des Lasttests mit 10'000 Bikes stehen im [Testnachweis](../../Dokumentation/Testnachweis.md).

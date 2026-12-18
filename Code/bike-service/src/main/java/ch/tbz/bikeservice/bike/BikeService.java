@@ -1,7 +1,11 @@
 package ch.tbz.bikeservice.bike;
 
+import java.util.List;
+
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class BikeService {
@@ -31,5 +35,15 @@ public class BikeService {
             // reicht dann nicht, der UNIQUE-Constraint der Datenbank verhindert den Eintrag.
             throw new DuplicateFrameNumberException(frameNumber);
         }
+    }
+
+    /**
+     * US2 · Liefert alle gespeicherten Bikes, sortiert nach ID (aufsteigend).
+     * Ohne Sortierung wäre die Reihenfolge der Datenbank nicht garantiert.
+     * Ist die Tabelle leer, kommt eine leere Liste zurück (kein Fehler).
+     */
+    @Transactional(readOnly = true)
+    public List<Bike> findAll() {
+        return repository.findAll(Sort.by(Sort.Direction.ASC, "id"));
     }
 }
