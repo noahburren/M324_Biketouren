@@ -249,6 +249,12 @@ Weitere Regeln:
 - Teams müssen weniger absprechen, weil die Nummer die Änderung schon beschreibt.
 - Das funktioniert nur, wenn sich alle an die Regeln halten.
 
+**Frage 7 – Semantic Versioning (SemVer)**
+- Preston-Werner, T.: *Semantic Versioning 2.0.0*. https://semver.org/spec/v2.0.0.html
+- npm Docs: *semver – The semantic versioner for npm*. https://docs.npmjs.com/cli/v6/using-npm/semver
+- npm: *node-semver* (GitHub-Repository). https://github.com/npm/node-semver
+- *Conventional Commits 1.0.0*. https://www.conventionalcommits.org/en/v1.0.0/
+
 ---
 
 ## 8. Welchen Unterschied haben Mono- und Multirepo-Ansätze im Kontext von Microservices?
