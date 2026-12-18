@@ -61,6 +61,31 @@ Im Tour-Service bindet [`BikeApiProperties`](tour-service/src/main/java/ch/tbz/b
 - **In Docker Compose:** Alle Container liegen im selben Compose-Netz. Der Tour-Service spricht den Bike-Service über den Servicenamen an, also `BIKE_API_URL=http://bike-service:8081`. Die Datenbanken heissen im Netz `bike-db` und `tour-db` und lauschen intern beide auf `5432`. Compose überschreibt dafür `BIKE_DB_HOST`, `TOUR_DB_HOST`, die DB-Ports und `BIKE_API_URL`. Die übrigen Werte liest Compose aus `Code/.env`. [Docker und Compose (#38)](https://github.com/noahburren/M324_Biketouren/issues/38)
 - Jeder Service bekommt nur die Variablen seiner eigenen Datenbank. Der Tour-Service kennt die Bike-Datenbank nicht und greift nur über die Bike-API auf Bikes zu.
 
+=======
+### PostgreSQL-Datenbanken · #37
+
+Jeder Service hat eine eigene PostgreSQL-17-Datenbank mit eigenem Benutzer und eigenem persistentem Volume. [PostgreSQL-Datenbanken einrichten (#37)](https://github.com/noahburren/M324_Biketouren/issues/37)
+
+| Service | Container | Datenbank | Benutzer | Host-Port | Volume |
+|---|---|---|---|---|---|
+| Bike | `bike-db` | `bike_db` | `bike_user` | `5432` | `bike-db-data` |
+| Tour | `tour-db` | `tour_db` | `tour_user` | `5433` | `tour-db-data` |
+
+Die Passwörter stehen in `Code/.env` (aus `.env.example`) und müssen zu den Werten im `docker run`-Befehl passen.
+
+```powershell
+docker run -d --name bike-db -e POSTGRES_DB=bike_db -e POSTGRES_USER=bike_user -e POSTGRES_PASSWORD=<Passwort> -v bike-db-data:/var/lib/postgresql/data -p 5432:5432 postgres:17
+docker run -d --name tour-db -e POSTGRES_DB=tour_db -e POSTGRES_USER=tour_user -e POSTGRES_PASSWORD=<Passwort> -v tour-db-data:/var/lib/postgresql/data -p 5433:5432 postgres:17
+```
+
+**Prüfungen**
+
+- **Persistenz:** Testtabelle in `bike_db` angelegt, Container mit `docker rm -f bike-db` gelöscht und mit demselben Volume neu gestartet. Die Tabelle war danach noch vorhanden (`\dt`).
+- **Isolation:** `bike_user` kann sich nicht an `tour-db` anmelden und `tour_user` nicht an `bike-db`. Beide Versuche scheitern mit `role ... does not exist`.
+- **Service-Anbindung:** Beide Services starten ohne Profil `setup` und verbinden sich mit ihrer eigenen Datenbank. `/actuator/health` meldet bei beiden `UP` (Bike-Service auf `8081`, Tour-Service auf `8082`).
+
+**KI-Nachweis zu #37.** Ausgangspunkt waren die konfigurierten Services aus #39 und das Issue mit der Vorgabe, zwei getrennte PostgreSQL-17-Datenbanken mit eigenen Benutzern und persistenten Volumes einzurichten. Claude hat mir dafür die `docker run`-Befehle, die Prüfschritte für Persistenz und Isolation und den Entwurf dieses Abschnitts vorgeschlagen. Ich habe alle Befehle selbst ausgeführt und die Ergebnisse mit Screenshots festgehalten. Validiert habe ich sie mit `docker exec ... psql`, den Fehlermeldungen bei falschem Benutzer und den Health-Checks beider Services. Die Passwörter habe ich selbst gewählt, sie stehen nur in der lokalen `.env`.
+
 ## Build und Tests · CI
 
 - Je Service `mvn verify` im eigenen Verzeichnis ausführen. Die Tests verwenden JUnit und Spring Boot Test. Maven Surefire führt die Unit-Tests aus, Maven Failsafe die Integrationstests. [Maven Failsafe](https://maven.apache.org/surefire/maven-failsafe-plugin/)
