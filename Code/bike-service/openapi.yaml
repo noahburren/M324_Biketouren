@@ -1,0 +1,210 @@
+openapi: 3.0.3
+
+info:
+  title: Biketouren - Bike API
+  version: 1.0.0
+  description: API zum Erfassen und Auslesen von Bikes.
+
+servers:
+  - url: http://localhost:8081
+    description: Lokaler Bike-Service
+
+tags:
+  - name: Bikes
+    description: Verwaltung der Bikes
+
+paths:
+
+  /bikes:
+
+    post:
+      tags:
+        - Bikes
+      summary: Bike erfassen
+      description: |
+        Erstellt ein neues Bike.
+        ID und Erstellungsdatum werden vom Server erzeugt.
+        Die Rahmennummer muss eindeutig sein.
+
+      operationId: createBike
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BikeRequest'
+            example:
+              typ: Mountainbike
+              rahmennummer: MTB-12345
+              radhoehe: 29
+
+      responses:
+
+        '201':
+          description: Bike erfolgreich erstellt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Bike'
+              example:
+                id: 1
+                typ: Mountainbike
+                rahmennummer: MTB-12345
+                radhoehe: 29
+                erstellungsdatum: "2026-12-18T09:30:00Z"
+
+        '400':
+          description: Ungültige Eingabedaten
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: VALIDATION_ERROR
+                message: Radhöhe muss grösser als 0 sein.
+                field: radhoehe
+
+        '409':
+          description: Rahmennummer bereits vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: CONFLICT
+                message: Rahmennummer existiert bereits.
+                field: rahmennummer
+
+        '500':
+          description: Interner Serverfehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    get:
+      tags:
+        - Bikes
+      summary: Alle Bikes auslesen
+      description: |
+        Gibt alle gespeicherten Bikes zurück.
+        Die Liste ist nach ID aufsteigend sortiert.
+        Falls keine Bikes existieren, wird eine leere Liste zurückgegeben.
+
+      operationId: getAllBikes
+
+      responses:
+
+        '200':
+          description: Bikes erfolgreich abgerufen
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Bike'
+              example:
+                - id: 1
+                  typ: Mountainbike
+                  rahmennummer: MTB-12345
+                  radhoehe: 29
+                  erstellungsdatum: "2026-12-18T09:30:00Z"
+                - id: 2
+                  typ: Rennrad
+                  rahmennummer: RR-67890
+                  radhoehe: 28
+                  erstellungsdatum: "2026-12-18T10:00:00Z"
+
+        '500':
+          description: Interner Serverfehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+
+components:
+
+  schemas:
+
+    BikeRequest:
+      type: object
+      required:
+        - typ
+        - rahmennummer
+        - radhoehe
+      properties:
+
+        typ:
+          type: string
+          minLength: 1
+          description: Typ des Bikes
+          example: Mountainbike
+
+        rahmennummer:
+          type: string
+          minLength: 1
+          description: Eindeutige Rahmennummer
+          example: MTB-12345
+
+        radhoehe:
+          type: integer
+          minimum: 1
+          description: Radhöhe des Bikes
+          example: 29
+
+    Bike:
+      type: object
+      required:
+        - id
+        - typ
+        - rahmennummer
+        - radhoehe
+        - erstellungsdatum
+      properties:
+
+        id:
+          type: integer
+          format: int64
+          example: 1
+
+        typ:
+          type: string
+          example: Mountainbike
+
+        rahmennummer:
+          type: string
+          example: MTB-12345
+
+        radhoehe:
+          type: integer
+          example: 29
+
+        erstellungsdatum:
+          type: string
+          format: date-time
+          description: Erstellungszeitpunkt im ISO-8601-Format
+          example: "2026-12-18T09:30:00Z"
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+        - message
+      properties:
+
+        error:
+          type: string
+          description: Fehlercode
+          example: VALIDATION_ERROR
+
+        message:
+          type: string
+          description: Verständliche Fehlermeldung
+          example: Ungültige Eingabedaten.
+
+        field:
+          type: string
+          description: Betroffenes Feld, falls vorhanden
+          example: radhoehe
