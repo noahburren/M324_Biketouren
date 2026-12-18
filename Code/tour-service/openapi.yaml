@@ -1,0 +1,229 @@
+openapi: 3.0.3
+
+info:
+  title: Biketouren - Tour API
+  version: 1.0.0
+  description: API zum Erfassen von Biketouren.
+
+servers:
+  - url: http://localhost:8082
+    description: Lokaler Tour-Service
+
+tags:
+  - name: Tours
+    description: Verwaltung der Touren
+
+paths:
+
+  /tours:
+
+    post:
+      tags:
+        - Tours
+      summary: Tour erfassen
+      description: |
+        Erstellt eine neue Tour mit einem vorhandenen Bike.
+
+        Validierungsregeln:
+        - Alle Pflichtfelder müssen vorhanden sein.
+        - Start und Ziel müssen unterschiedlich sein.
+        - Die Endzeit muss nach der Startzeit liegen.
+        - Die Bike-ID muss im Bike-Service existieren.
+
+        Die Bike-ID wird über GET /bikes geprüft.
+        Bei einem Fehler wird keine Tour gespeichert.
+
+      operationId: createTour
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TourRequest'
+            example:
+              start: Zürich
+              ziel: Winterthur
+              startzeit: "2026-12-18T09:00:00Z"
+              endzeit: "2026-12-18T12:00:00Z"
+              begleiter: Luca
+              bikeId: 1
+
+      responses:
+
+        '201':
+          description: Tour erfolgreich erstellt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tour'
+              example:
+                id: 1
+                start: Zürich
+                ziel: Winterthur
+                startzeit: "2026-12-18T09:00:00Z"
+                endzeit: "2026-12-18T12:00:00Z"
+                begleiter: Luca
+                bikeId: 1
+
+        '400':
+          description: Ungültige Eingabedaten
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: VALIDATION_ERROR
+                message: Endzeit muss nach der Startzeit liegen.
+                field: endzeit
+
+        '404':
+          description: Bike nicht gefunden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: BIKE_NOT_FOUND
+                message: Das angegebene Bike existiert nicht.
+                field: bikeId
+
+        '503':
+          description: Bike-Service nicht erreichbar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: BIKE_SERVICE_UNAVAILABLE
+                message: Bike-Service ist nicht erreichbar.
+
+        '500':
+          description: Interner Serverfehler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+
+components:
+
+  schemas:
+
+    TourRequest:
+      type: object
+      required:
+        - start
+        - ziel
+        - startzeit
+        - endzeit
+        - begleiter
+        - bikeId
+
+      properties:
+
+        start:
+          type: string
+          minLength: 1
+          description: Startort der Tour
+          example: Zürich
+
+        ziel:
+          type: string
+          minLength: 1
+          description: Zielort der Tour
+          example: Winterthur
+
+        startzeit:
+          type: string
+          format: date-time
+          description: Startzeit im ISO-8601-Format
+          example: "2026-12-18T09:00:00Z"
+
+        endzeit:
+          type: string
+          format: date-time
+          description: Endzeit im ISO-8601-Format
+          example: "2026-12-18T12:00:00Z"
+
+        begleiter:
+          type: string
+          minLength: 1
+          description: Name des Begleiters
+          example: Luca
+
+        bikeId:
+          type: integer
+          format: int64
+          minimum: 1
+          description: ID eines vorhandenen Bikes
+          example: 1
+
+    Tour:
+      type: object
+      required:
+        - id
+        - start
+        - ziel
+        - startzeit
+        - endzeit
+        - begleiter
+        - bikeId
+
+      properties:
+
+        id:
+          type: integer
+          format: int64
+          description: Serverseitig generierte Tour-ID
+          example: 1
+
+        start:
+          type: string
+          example: Zürich
+
+        ziel:
+          type: string
+          example: Winterthur
+
+        startzeit:
+          type: string
+          format: date-time
+          example: "2026-12-18T09:00:00Z"
+
+        endzeit:
+          type: string
+          format: date-time
+          example: "2026-12-18T12:00:00Z"
+
+        begleiter:
+          type: string
+          example: Luca
+
+        bikeId:
+          type: integer
+          format: int64
+          example: 1
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+        - message
+
+      properties:
+
+        error:
+          type: string
+          description: Fehlercode
+          example: VALIDATION_ERROR
+
+        message:
+          type: string
+          description: Verständliche Fehlermeldung
+          example: Ungültige Eingabedaten.
+
+        field:
+          type: string
+          description: Betroffenes Feld, falls vorhanden
+          example: endzeit

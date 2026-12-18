@@ -1,102 +1,76 @@
 # Bike-Service
 
-Spring Boot service mit Java 21. Der Service läuft standardmässig auf Port `8081`.
-
-Diese Anleitung beschreibt den lokalen Start unter Windows mit PowerShell. Du kannst den Service entweder ohne Datenbank starten oder mit PostgreSQL testen.
+Der Bike-Service verwendet Java 21 und PostgreSQL 17. Lokal läuft er standardmässig auf Port `8081`.
 
 ## Voraussetzungen
 
-- JDK 21 installiert; `JAVA_HOME` zeigt auf dieses JDK.
-- Für den PostgreSQL-Weg: Docker Desktop installiert und gestartet.
+- JDK 21 installiert
+- Docker Desktop gestartet
 
-Öffne PowerShell im Projektverzeichnis `M324_Biketouren\Code\bike-service`. Wenn du im Repository-Hauptverzeichnis stehst, wechsle mit:
-
-```powershell
-cd .\M324_Biketouren\Code\bike-service
-```
-
-Prüfe Java:
+Öffne PowerShell im Verzeichnis `Code\bike-service`. Setze `JAVA_HOME` auf dein JDK 21 und prüfe die Version. Ersetze den Pfad bei Bedarf.
 
 ```powershell
-java -version
+$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
+& "$env:JAVA_HOME\bin\java.exe" -version
 ```
 
-Die Ausgabe muss Version 21 anzeigen. Falls `JAVA_HOME` noch nicht gesetzt ist, setze es für dieses PowerShell-Fenster auf den Installationspfad deines JDKs, zum Beispiel:
+## Bike-Service mit PostgreSQL starten
 
-```powershell
-$env:JAVA_HOME = "C:\Pfad\zu\deinem\jdk-21"
-```
+1. **Datenbankpasswort und Port setzen.** Falls `Code\.env` fehlt, kopiere die Vorlage und trage dort unter `BIKE_DB_PASSWORD` dein lokales Passwort ein. Bei einem vorhandenen Datenvolume gilt das Passwort, mit dem PostgreSQL ursprünglich initialisiert wurde.
 
-## Option A: Ohne PostgreSQL starten
+   ```powershell
+   Copy-Item ..\.env.example ..\.env
+   ```
 
-Verwende das Profil `setup`, wenn du den Service nur starten und den Health-Check testen möchtest. Dieses Profil deaktiviert die DataSource-Konfiguration; Datenbankzugangsdaten und Docker sind dafür nicht nötig.
+   Lade Passwort und Port in das aktuelle PowerShell-Fenster. Der Standardport ist `5432`. Wenn ein Container bereits existiert, muss `BIKE_DB_PORT` dem veröffentlichten Host-Port entsprechen. Den Port kannst du mit `docker port bike-db 5432/tcp` prüfen, sobald der Container läuft.
 
-```powershell
-.\mvnw.cmd spring-boot:run '-Dspring-boot.run.profiles=setup'
-```
+   ```powershell
+   $env:BIKE_DB_PORT = '5432'
+   $env:BIKE_DB_PASSWORD = $null
+   foreach ($line in Get-Content ..\.env) {
+       if ($line -match '^(BIKE_DB_PASSWORD|BIKE_DB_PORT)=(.*)$') {
+           [Environment]::SetEnvironmentVariable($Matches[1], $Matches[2], 'Process')
+       }
+   }
+   if (-not $env:BIKE_DB_PASSWORD) { throw 'BIKE_DB_PASSWORD fehlt in Code/.env.' }
+   ```
 
-Mit PostgreSQL das Passwort und bei Bedarf weitere Werte aus [`Code/.env.example`](../.env.example) setzen:
+2. **PostgreSQL starten.** Wenn der Container `bike-db` bereits existiert, verwende `docker start bike-db`. Andernfalls erstelle ihn mit dem folgenden Befehl. Docker verwendet das vorhandene Volume `bike-db-data` oder legt es beim ersten Start an.
 
-```powershell
-$env:BIKE_DB_PASSWORD = "<eigenes Passwort>"
-.\mvnw.cmd spring-boot:run
-```
+   ```powershell
+   $env:POSTGRES_PASSWORD = $env:BIKE_DB_PASSWORD
+   docker run -d --name bike-db `
+     -e POSTGRES_DB=bike_db `
+     -e POSTGRES_USER=bike_user `
+     -e POSTGRES_PASSWORD `
+     -v bike-db-data:/var/lib/postgresql/data `
+     -p "127.0.0.1:${env:BIKE_DB_PORT}:5432" postgres:17
+   Remove-Item Env:POSTGRES_PASSWORD
+   ```
 
-Health-Check: `http://localhost:8081/actuator/health`
-## Option B: Mit PostgreSQL starten
+   Prüfe die Bereitschaft mit `docker exec bike-db pg_isready -h 127.0.0.1 -U bike_user -d bike_db`. Sobald PostgreSQL `accepting connections` meldet, kannst du den Dienst starten.
 
-### 1. Passwort für die lokale Datenbank festlegen
+3. **Bike-Service starten.** Führe im selben PowerShell-Fenster den regulären Startbefehl aus.
 
-Wähle ein Passwort für den lokalen Entwicklungsgebrauch. Verwende dasselbe Passwort beim Erstellen der Datenbank und beim Starten des Services:
+   ```powershell
+   .\mvnw.cmd spring-boot:run
+   ```
 
-```powershell
-$env:BIKE_DB_PASSWORD = "mein-lokales-passwort"
-```
-
-Die übrigen Verbindungswerte haben lokale Standardwerte: Datenbank `bike_db`, Benutzer `bike_user`, Host `localhost` und Port `5432`. Die Einstellungen sind in [`application.properties`](src/main/resources/application.properties) definiert. Eine Übersicht der Variablen gibt es in [`Code/.env.example`](../.env.example). Beim direkten Start mit Maven wird eine `.env`-Datei nicht automatisch geladen; setze benötigte Variablen deshalb in PowerShell.
-
-### 2. PostgreSQL starten
-
-Stelle sicher, dass Docker Desktop läuft. Erstelle dann den PostgreSQL-17-Container mit dem Passwort aus Schritt 1:
-
-```powershell
-docker run -d --name bike-db `
-  -e POSTGRES_DB=bike_db `
-  -e POSTGRES_USER=bike_user `
-  -e "POSTGRES_PASSWORD=$env:BIKE_DB_PASSWORD" `
-  -v bike-db-data:/var/lib/postgresql/data `
-  -p 5432:5432 postgres:17
-```
-
-Wenn der Container bereits existiert, starte ihn stattdessen:
-
-```powershell
-docker start bike-db
-```
-
-Bei einem bestehenden Container muss `BIKE_DB_PASSWORD` auf das Passwort gesetzt sein, mit dem die Datenbank ursprünglich initialisiert wurde. Ein später geänderter Umgebungswert ändert das Passwort in einer bereits initialisierten Datenbank nicht.
-
-### 3. Bike-Service mit Datenbankverbindung starten
-
-Führe den Startbefehl im selben PowerShell-Fenster aus, in dem du `BIKE_DB_PASSWORD` gesetzt hast. Verwende hier **nicht** das `setup`-Profil:
-
-```powershell
-.\mvnw.cmd spring-boot:run
-```
+   Mit installiertem Maven kannst du auch `mvn spring-boot:run` verwenden. Der Dienst verbindet sich lokal mit `bike_db` als `bike_user` auf dem in Schritt 1 gesetzten Port. Weitere Umgebungsvariablen stehen in [`Code/.env.example`](../.env.example).
 
 ## Prüfen und beenden
 
-Rufe nach dem Start den Health-Check auf:
+Rufe in einem zweiten PowerShell-Fenster den Health-Check auf. Die Antwort sollte `{"status":"UP"}` enthalten.
 
-```text
-http://localhost:8081/actuator/health
+```powershell
+Invoke-RestMethod http://localhost:8081/actuator/health
 ```
 
-Bei erfolgreichem Start sollte die Antwort `{"status":"UP"}` enthalten. Beende den Service im Terminal mit `Ctrl+C`. Der PostgreSQL-Container bleibt dabei aktiv; bei späteren Starts kannst du ihn mit `docker start bike-db` wieder starten.
+Beende den Dienst mit `Ctrl+C`. PostgreSQL läuft dabei weiter. Du kannst den Container mit `docker stop bike-db` anhalten und später mit `docker start bike-db` wieder starten.
 
 ## Build und Tests
 
-Die Tests benötigen keine laufende Datenbank:
+Für die Tests brauchst du keine laufende Datenbank.
 
 ```powershell
 .\mvnw.cmd verify
