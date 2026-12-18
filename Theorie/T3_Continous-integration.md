@@ -271,6 +271,15 @@ Weitere Regeln:
 - **Zusammenarbeit:** Ein Monorepo fördert Transparenz und teamübergreifende Änderungen. Ein Multirepo gibt den Teams mehr Autonomie und klare Ownership, passend zum Microservice-Gedanken.
 - **Abhängigkeiten:** Im Monorepo arbeiten alle Services immer mit der aktuellen Version (keine Versionskonflikte, aber Breaking Changes betreffen sofort alle). Im Multirepo werden Abhängigkeiten explizit versioniert, was entkoppelt, aber zu veralteten Versionen und „Dependency Hell“ führen kann.
 
+### Quellen
+
+**Frage 8 – Mono- vs. Multirepo**
+- GitHub Well-Architected: *Exploring repository architecture strategy*. https://wellarchitected.github.com/library/architecture/recommendations/scaling-git-repositories/repository-architecture-strategy
+- Sourcegraph (2026): *Monorepo vs polyrepo: pros, cons & how to choose*. https://sourcegraph.com/blog/monorepo-vs-polyrepo
+- CircleCI: *Monorepo development practices*. https://circleci.com/blog/monorepo-dev-practices/
+- InfoWorld: *The case against monorepos*. https://www.infoworld.com/article/3638860/the-case-against-monorepos.html
+- DZone: *Should You Switch to a Monorepo? Developer's Guide*. https://dzone.com/articles/should-you-switch-to-a-monorepo-developers-guide
+
 ## 9. Was ist ein Artifact-Repository, und welche Aufgaben erfüllt es?
 
 ### Rolle in Softwareentwicklung und Bereitstellung
@@ -292,3 +301,12 @@ Ein Artifact-Repository ist ein zentraler Speicher für versionierte Build-Ergeb
 - **Nachvollziehbarkeit:** Jedes Artefakt ist mit Commit, Build und Metadaten verknüpft.
 - **Geschwindigkeit und Stabilität:** Externe Abhängigkeiten werden gecacht (Proxy), sodass Builds schneller laufen und nicht ausfallen, wenn ein öffentliches Repository nicht erreichbar ist.
 - **Sicherheit:** Zugriffskontrolle sowie Scans auf Schwachstellen und Lizenzen sind zentral möglich.
+
+### Quellen
+
+**Frage 9 – Artifact-Repository**
+- JetBrains TeamCity CI/CD Guide: *Artifact repository*. https://www.jetbrains.com/teamcity/ci-cd-guide/concepts/artifact-repository/
+- IBM z DevOps Acceleration Program: *Artifact repository*. https://ibm.github.io/z-devops-acceleration-program/docs/artifact-repository
+- Harness: *What Is an Artifact Repository?* https://www.harness.io/blog/what-is-artifact-repository
+- DZone: *Build Binaries Only Once for Continuous Deployment*. https://dzone.com/articles/build-binaries-only-once-for-continuous-deployment
+- GitLab Docs: *Packages and Registries*. https://docs.gitlab.com/user/packages/

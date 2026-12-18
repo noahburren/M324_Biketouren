@@ -61,6 +61,7 @@ Im Tour-Service bindet [`BikeApiProperties`](tour-service/src/main/java/ch/tbz/b
 - **In Docker Compose:** Alle Container liegen im selben Compose-Netz. Der Tour-Service spricht den Bike-Service über den Servicenamen an, also `BIKE_API_URL=http://bike-service:8081`. Die Datenbanken heissen im Netz `bike-db` und `tour-db` und lauschen intern beide auf `5432`. Compose überschreibt dafür `BIKE_DB_HOST`, `TOUR_DB_HOST`, die DB-Ports und `BIKE_API_URL`. Die übrigen Werte liest Compose aus `Code/.env`. [Docker und Compose (#38)](https://github.com/noahburren/M324_Biketouren/issues/38)
 - Jeder Service bekommt nur die Variablen seiner eigenen Datenbank. Der Tour-Service kennt die Bike-Datenbank nicht und greift nur über die Bike-API auf Bikes zu.
 
+=======
 ### PostgreSQL-Datenbanken · #37
 
 Jeder Service hat eine eigene PostgreSQL-17-Datenbank mit eigenem Benutzer und eigenem persistentem Volume. [PostgreSQL-Datenbanken einrichten (#37)](https://github.com/noahburren/M324_Biketouren/issues/37)

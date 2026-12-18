@@ -23,6 +23,11 @@ java -version
 
 Die Ausgabe muss Version 21 anzeigen. Falls `JAVA_HOME` noch nicht gesetzt ist, setze es für dieses PowerShell-Fenster auf den Installationspfad deines JDKs, zum Beispiel:
 
+Ohne PostgreSQL mit dem Profil `setup`:
+
+```powershell
+.\mvnw.cmd spring-boot:run '-Dspring-boot.run.profiles=setup'
+
 ```powershell
 $env:JAVA_HOME = "C:\Pfad\zu\deinem\jdk-21"
 ```
@@ -94,4 +99,14 @@ Die Tests benötigen keine laufende Datenbank:
 
 ```powershell
 .\mvnw.cmd verify
+>>>>>>> origin/main
 ```
+
+Mit PostgreSQL das Passwort und bei Bedarf weitere Werte aus [`Code/.env.example`](../.env.example) setzen:
+
+```powershell
+$env:TOUR_DB_PASSWORD = "<eigenes Passwort>"
+.\mvnw.cmd spring-boot:run
+```
+
+Health-Check: `http://localhost:8082/actuator/health`

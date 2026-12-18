@@ -35,6 +35,14 @@ Verwende das Profil `setup`, wenn du den Service nur starten und den Health-Chec
 .\mvnw.cmd spring-boot:run '-Dspring-boot.run.profiles=setup'
 ```
 
+Mit PostgreSQL das Passwort und bei Bedarf weitere Werte aus [`Code/.env.example`](../.env.example) setzen:
+
+```powershell
+$env:BIKE_DB_PASSWORD = "<eigenes Passwort>"
+.\mvnw.cmd spring-boot:run
+```
+
+Health-Check: `http://localhost:8081/actuator/health`
 ## Option B: Mit PostgreSQL starten
 
 ### 1. Passwort für die lokale Datenbank festlegen
